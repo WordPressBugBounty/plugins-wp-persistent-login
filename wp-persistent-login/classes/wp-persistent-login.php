@@ -35,20 +35,15 @@ class WP_Persistent_Login {
 		if (isset($_COOKIE['wppl_device_id']) ) {
 			$clean_cookie = stripslashes( $_COOKIE[ "wppl_device_id" ] );
 			$cookie = json_decode( $clean_cookie );
+
 			$device_id = $cookie->data->wppl_device_id ?? NULL;
 			$this->device_id = $device_id;
-		} else {
-			// $this->device_id = wp_generate_uuid4();
-			$this->device_id = NULL; // device_id will be generated later when the cookie is created
-		}
 
-		// fetch or create the device_id cookie expiration and store its value in the class property
-		if (isset($_COOKIE['wppl_device_id']) ) {
-			$clean_cookie = stripslashes( $_COOKIE[ "wppl_device_id" ] );
-			$cookie = json_decode( $clean_cookie );
 			$cookie_expiration = $cookie->expiry ?? NULL;
 			$this->device_id_expiration = $cookie_expiration;
+
 		} else {
+			$this->device_id = NULL; // device_id will be generated later when the cookie is created
 			$this->device_id_expiration = time() + $this->expiration;
 		}
 
@@ -221,7 +216,7 @@ class WP_Persistent_Login {
 
 	/**
 	 * update_session_tokens_with_device_id
-	 * 	 * 
+	 *  
 	 * Sets a cookie with a unique identifier for the device. This is used to identify the device for active login management and login history features.
 	 * 
 	 * @param array $session_data The session data array that will be stored in the database for the current session.
@@ -232,6 +227,23 @@ class WP_Persistent_Login {
 		$session_data['wppl_device_id'] = $this->device_id; // add the device ID to the session data
 
 		return $session_data;
+
+	}
+
+
+	/**
+	 * Get the login expiration time for a specific user based on their role and persistent login settings.
+	 *
+	 * @since  2.0.0
+	 * @access protected
+	 *
+	 * @param int $user_id The ID of the user.
+	 *
+	 * @return int The login expiration time in seconds.
+	 */
+	protected function get_user_login_expiration($user_id) {
+
+		return $this->expiration;
 
 	}
 
@@ -346,8 +358,11 @@ class WP_Persistent_Login {
 						
 					if( $sessions != '' ) {
 
+						// get the expiration time for the current user
+							$expiration = $this->get_user_login_expiration($user->ID);
+
 						// update the login time, expires time if the user has sessions
-							$this->update_cookie_expiry($sessions, $session_token, $user->ID, $verifier);
+							$this->update_cookie_expiry($sessions, $session_token, $user->ID, $verifier, $expiration);
 
 						// apply filter for allowing duplicate sessions, default false
 							$currentOptions = get_option( 'persistent_login_options' );
@@ -629,13 +644,14 @@ class WP_Persistent_Login {
 	 * @param  string $session_token
 	 * @param  int $user_id
 	 * @param  string $verifier
+	 * @param  int $expiration The new expiration time for the session cookie.
 	 * @return void
 	 */
-	protected function update_cookie_expiry($sessions, $session_token, $user_id, $verifier) {
+	protected function update_cookie_expiry($sessions, $session_token, $user_id, $verifier, $expiration) {
 
 		// update the login time, expires time
 		$sessions[$verifier]['login'] = time();
-		$sessions[$verifier]['expiration'] = time()+$this->expiration;
+		$sessions[$verifier]['expiration'] = time()+$expiration;
 		$sessions[$verifier]['ip'] = $_SERVER["REMOTE_ADDR"];
 			
 		// update the token with new data

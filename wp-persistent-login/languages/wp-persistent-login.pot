@@ -1,15 +1,15 @@
-# Copyright (C) 2023 Luke Seager
+# Copyright (C) 2026 Luke Seager
 # This file is distributed under the same license as the Persistent Login package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Persistent Login 2.0.12\n"
+"Project-Id-Version: Persistent Login 3.1.5\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/wp-persistent-login\n"
-"POT-Creation-Date: 2023-04-02 18:22:54+00:00\n"
+"POT-Creation-Date: 2026-11-08 08:22:24+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2023-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: en\n"
@@ -25,551 +25,1732 @@ msgstr ""
 "X-Textdomain-Support: yes\n"
 "X-Generator: grunt-wp-i18n 1.0.3\n"
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:106
-#: classes/wp-persistent-login-active-logins.php:279
+#: classes/premium/wp-persistent-login-active-logins-premium.php:109
+#: classes/premium/wp-persistent-login-active-logins-premium.php:185
+#: classes/wp-persistent-login-active-logins.php:300
 msgid ""
 "You have reached the maximum number of logins allowed at one time. Please "
 "log out of another device and try again."
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:260
+#: classes/premium/wp-persistent-login-active-logins-premium.php:282
 msgid "devices"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:262
+#: classes/premium/wp-persistent-login-active-logins-premium.php:284
 msgid "device"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:266
+#: classes/premium/wp-persistent-login-active-logins-premium.php:288
 msgid ""
 "<p>You have reached your maximum number of active logins.</p>\r\n"
 "                <p>Please logout of %d %s from the list below to "
 "continue.</p>"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:493
+#: classes/premium/wp-persistent-login-active-logins-premium.php:515
 msgid "Session successfully ended."
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:496
+#: classes/premium/wp-persistent-login-active-logins-premium.php:518
 msgid "Failed to end session. Please try again."
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:510
-#: classes/premium/wp-persistent-login-active-logins-premium.php:655
+#: classes/premium/wp-persistent-login-active-logins-premium.php:532
+#: classes/premium/wp-persistent-login-active-logins-premium.php:678
 msgid "Session"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:511
-#: classes/premium/wp-persistent-login-active-logins-premium.php:656
+#: classes/premium/wp-persistent-login-active-logins-premium.php:533
+#: classes/premium/wp-persistent-login-active-logins-premium.php:679
 msgid "Last Visit"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:512
-#: classes/premium/wp-persistent-login-active-logins-premium.php:657
+#: classes/premium/wp-persistent-login-active-logins-premium.php:534
+#: classes/premium/wp-persistent-login-active-logins-premium.php:680
 msgid "Logout"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:537
-#: classes/premium/wp-persistent-login-active-logins-premium.php:672
+#: classes/premium/wp-persistent-login-active-logins-premium.php:559
+#: classes/premium/wp-persistent-login-active-logins-premium.php:695
 msgid "This device"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:541
-#: classes/premium/wp-persistent-login-active-logins-premium.php:676
+#: classes/premium/wp-persistent-login-active-logins-premium.php:563
+#: classes/premium/wp-persistent-login-active-logins-premium.php:699
 msgid "IP Address"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:555
-#: classes/premium/wp-persistent-login-active-logins-premium.php:691
+#: classes/premium/wp-persistent-login-active-logins-premium.php:577
+#: classes/premium/wp-persistent-login-active-logins-premium.php:714
 msgid "Logout of this device"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:564
-#: classes/premium/wp-persistent-login-active-logins-premium.php:565
-#: classes/premium/wp-persistent-login-active-logins-premium.php:566
-#: classes/premium/wp-persistent-login-active-logins-premium.php:703
-#: classes/premium/wp-persistent-login-active-logins-premium.php:704
-#: classes/premium/wp-persistent-login-active-logins-premium.php:705
-#: classes/wp-persistent-login-profile.php:264
-#: classes/wp-persistent-login-profile.php:273
-#: classes/wp-persistent-login-profile.php:275
+#: classes/premium/wp-persistent-login-active-logins-premium.php:586
+#: classes/premium/wp-persistent-login-active-logins-premium.php:587
+#: classes/premium/wp-persistent-login-active-logins-premium.php:588
+#: classes/premium/wp-persistent-login-active-logins-premium.php:726
+#: classes/premium/wp-persistent-login-active-logins-premium.php:727
+#: classes/premium/wp-persistent-login-active-logins-premium.php:728
+#: classes/wp-persistent-login-profile.php:281
+#: classes/wp-persistent-login-profile.php:288
+#: classes/wp-persistent-login-profile.php:290
 msgid "End Session"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:587
+#: classes/premium/wp-persistent-login-active-logins-premium.php:609
 msgid "You need to be logged in to access this information."
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:723
+#: classes/premium/wp-persistent-login-active-logins-premium.php:746
 msgid ""
 "<p>You haven't reached the active login limit.</p> <p>Please try again or "
 "continue browsing the website.</p>"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-active-logins-premium.php:725
+#: classes/premium/wp-persistent-login-active-logins-premium.php:748
 msgid ""
 "<p>Sorry, you don't have permission to view this data.</p> <p>Please try "
 "again or continue browsing the website.</p>"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:479
-#: classes/wp-persistent-login-settings.php:486
-msgid "Persistent Login has been updated to the latest database version!"
 msgstr ""
 
 #. Plugin Name of the plugin/theme
 msgid "Persistent Login"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-settings-premium.php:492
-msgid "Premium Plan"
+#: classes/premium/wp-persistent-login-dashboard-premium.php:58
+msgid "Premium Dashboard"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-settings-premium.php:497
-#: classes/wp-persistent-login-settings.php:505
-msgid "My Account"
+#: classes/premium/wp-persistent-login-dashboard-premium.php:61
+#: classes/wp-persistent-login-dashboard.php:55
+msgid "Keeping users logged into WordPress since 2014"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-settings-premium.php:500
-msgid "Change my plan"
+#: classes/premium/wp-persistent-login-dashboard-premium.php:66
+#: classes/wp-persistent-login-dashboard.php:60
+msgid "My account"
 msgstr ""
 
-#: classes/premium/wp-persistent-login-settings-premium.php:503
-msgid "Premium Support"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:543
-msgid "Persistent login will keep all users logged in automatically. Forever."
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:555
-#: classes/wp-persistent-login-settings.php:562
-msgid "Persistent Login Settings"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:562
-#: classes/wp-persistent-login-settings.php:569
-msgid "Control how users are kept logged into your website over time."
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:690
-#: classes/wp-persistent-login-settings.php:604
-msgid "Dashboard panel options"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:699
-#: classes/wp-persistent-login-settings.php:614
-msgid "Hide 'At a glance' dashboard stats"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:712
-#: classes/wp-persistent-login-settings.php:626
-msgid "Duplicate sessions"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:721
-#: classes/wp-persistent-login-settings.php:635
-msgid "Allow duplicate sessions"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:725
-#: classes/wp-persistent-login-settings.php:639
-msgid "(select if you're having trouble staying logged in on multiple devices)"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:738
-#: classes/wp-persistent-login-settings.php:651
-msgid "Save Persistent Login Settings"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:747
-#: classes/wp-persistent-login-settings.php:660
-msgid "Active Login Settings"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:754
-#: classes/wp-persistent-login-settings.php:667
-msgid "Control how many active logins users can have at any one time."
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:772
-msgid "Enable active logins"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:780
-msgid "Enable active logins limit"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:790
-msgid "Active logins limit"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:794
-msgid "Allow users to have"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:799
-msgid "active login(s)"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:803
-msgid "(This limit will only apply if \"Enable active logins limit\" is checked)"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:815
-#: classes/wp-persistent-login-settings.php:714
-msgid "Automatically end the oldest active login for the user."
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:819
-msgid "Allow users to select which active logins to end."
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:823
-#: classes/wp-persistent-login-settings.php:718
-msgid "Block new logins if active login limit reached."
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:830
-#: classes/wp-persistent-login-settings.php:725
-msgid "Limit reached logic"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:873
-msgid "Limit reached redirect"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:876
-msgid ""
-"When the number of active logins reaches the limit set, the user will be "
-"redirect to this page to end a session before they can continue to login."
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:899
-msgid "Edit selected page"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:908
-msgid ""
-"The selected page %s must %s include the %s Maximum Logins Control %s "
-"block, or the %s shortcode to work correctly. "
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:927
-msgid "Active login roles"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:950
-msgid ""
-"Which roles should the active login limit apply to? Unchecking a role will "
-"allow unlimited active logins for that role."
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:960
-msgid "Manage active logins"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:964
-msgid "Front End"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:965
-msgid ""
-"Let users manage their active logins on different devices from the "
-"front-end using either of the methods below:"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:969
-msgid "Add the <strong>Manage Sessions</strong> Block from the Widgets section. "
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:970
-msgid "Or add this shortcode anywhere in the classic editor:"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:981
-msgid "Add to any page to allow logged-in users to manage their sessions."
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:991
-msgid ""
-"You and your users can manage active logins from their profile page in the "
-"dashboard."
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:995
-msgid ""
-"Click on a user to view their profile and scroll down to the Sessions "
-"heading to manage their active logins."
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:1001
-msgid "View All Users"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:1003
-#: classes/wp-persistent-login-settings.php:759
-msgid "or"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:1005
-msgid "Visit Your Profile"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:1007
-msgid "to see your sessions"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:1021
-#: classes/wp-persistent-login-settings.php:779
-msgid "Save Active Login Settings"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:1040
-msgid "Want a new feature?"
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:1043
-msgid ""
-"If you'd like to see a new feature on Persistent Login, just "
-"request it by clicking the button below and <strong>choose the Feature "
-"Request option</strong>."
-msgstr ""
-
-#: classes/premium/wp-persistent-login-settings-premium.php:1046
-msgid "Request a Feature"
-msgstr ""
-
-#: classes/wp-persistent-login-active-logins.php:44
-#: classes/wp-persistent-login-profile.php:149
-msgid " years ago"
-msgstr ""
-
-#: classes/wp-persistent-login-active-logins.php:45
-#: classes/wp-persistent-login-profile.php:150
-msgid " months ago"
-msgstr ""
-
-#: classes/wp-persistent-login-active-logins.php:46
-#: classes/wp-persistent-login-profile.php:151
-msgid " days ago"
-msgstr ""
-
-#: classes/wp-persistent-login-active-logins.php:47
-#: classes/wp-persistent-login-profile.php:152
-msgid " hours ago"
-msgstr ""
-
-#: classes/wp-persistent-login-active-logins.php:48
-#: classes/wp-persistent-login-profile.php:153
-msgid " mins ago"
-msgstr ""
-
-#: classes/wp-persistent-login-active-logins.php:49
-#: classes/wp-persistent-login-profile.php:154
-msgid "Active now"
-msgstr ""
-
-#: classes/wp-persistent-login-active-logins.php:87
-msgid "on"
-msgstr ""
-
-#: classes/wp-persistent-login-admin.php:44
-msgid "Settings"
-msgstr ""
-
-#: classes/wp-persistent-login-profile.php:209
-msgid "Active Logins - Persistent Login"
-msgstr ""
-
-#: classes/wp-persistent-login-profile.php:213
-msgid "Select the active logins you want to end, and click update profile"
-msgstr ""
-
-#: classes/wp-persistent-login-profile.php:222
-msgid "Session Details"
-msgstr ""
-
-#: classes/wp-persistent-login-profile.php:225
-msgid "Last Active"
-msgstr ""
-
-#: classes/wp-persistent-login-profile.php:228
-msgid "Manage"
-msgstr ""
-
-#: classes/wp-persistent-login-profile.php:240
-msgid "IP Address: "
-msgstr ""
-
-#: classes/wp-persistent-login-profile.php:244
-msgid "Approximate location: "
-msgstr ""
-
-#: classes/wp-persistent-login-profile.php:256
-msgid "(this device)"
-msgstr ""
-
-#: classes/wp-persistent-login-profile.php:297
-msgid "You don't have any active logins at the moment."
-msgstr ""
-
-#: classes/wp-persistent-login-settings.php:408
-msgid "Usage"
-msgstr ""
-
-#: classes/wp-persistent-login-settings.php:419
-msgid "Usage Breakdown:"
-msgstr ""
-
-#: classes/wp-persistent-login-settings.php:427
-msgid ""
-"Did you know you can control which user roles are kept logged in by "
-"upgrading?"
-msgstr ""
-
-#: classes/wp-persistent-login-settings.php:450
-msgid ""
-"If you end all sessions, all users will be logged out of the website "
-"(including you)."
-msgstr ""
-
-#: classes/wp-persistent-login-settings.php:500
-msgid "Free Forever Plan"
-msgstr ""
-
-#: classes/wp-persistent-login-settings.php:508
+#: classes/premium/wp-persistent-login-dashboard-premium.php:69
+#: classes/wp-persistent-login-dashboard.php:63
+#: classes/wp-persistent-login-settings.php:914
 msgid "Manage my plan"
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:511
+#: classes/premium/wp-persistent-login-dashboard-premium.php:72
+#: classes/wp-persistent-login-dashboard.php:66
+#: classes/wp-persistent-login-dashboard.php:107
+#: classes/wp-persistent-login-settings.php:917
 msgid "Support"
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:528
+#: classes/premium/wp-persistent-login-dashboard-premium.php:90
+#: classes/premium/wp-persistent-login-dashboard-premium.php:109
+#: classes/wp-persistent-login-dashboard.php:84
+#: classes/wp-persistent-login-dashboard.php:97
+#: classes/wp-persistent-login-settings.php:930
 msgid "Dashboard"
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:534
-msgid "Persistent Login"
+#: classes/premium/wp-persistent-login-dashboard-premium.php:110
+msgid "Persistent login will keep all users logged in automatically."
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:540
+#: classes/premium/wp-persistent-login-dashboard-premium.php:118
+msgid ""
+"If you need help, please visit our <a href=\"%s\" target=\"_blank\">support "
+"page</a>."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:125
+msgid ""
+"Love the plugin? Please <a href=\"%s\" target=\"_blank\">leave us a "
+"review</a>."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:134
+msgid ""
+"WP Cron is disabled on your site. Some features may not work correctly. "
+"Please enable WP Cron or setup a real cron job."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:153
+#: classes/wp-persistent-login-dashboard.php:149
+msgid ""
+"Notice: The user count cron job was missing or overdue and has been "
+"automatically rescheduled. The user count is now starting immediately and "
+"will be updated shortly."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:158
+#: classes/wp-persistent-login-dashboard.php:154
+msgid ""
+"Notice: The user count cron job was missing or overdue and has been "
+"automatically rescheduled. The user count should start running again within "
+"12 hours."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:164
+#: classes/wp-persistent-login-dashboard.php:160
+msgid ""
+"Warning: The user count cron job appears to be missing and could not be "
+"automatically rescheduled. User count statistics may not update. Please "
+"contact support if this persists."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:173
+#: classes/wp-persistent-login-dashboard.php:169
+msgid ""
+"Notice: User count is running but the update process appears to be stuck. "
+"The count may restart automatically at the next scheduled time."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:181
+#: classes/wp-persistent-login-dashboard.php:192
+msgid "Usage Breakdown"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:186
+#: classes/premium/wp-persistent-login-dashboard-premium.php:404
+#: classes/wp-persistent-login-dashboard.php:204
+msgid "Stop Count"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:191
+#: classes/premium/wp-persistent-login-dashboard-premium.php:474
+msgid "Refresh Count"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:213
+#: classes/wp-persistent-login-dashboard.php:225
+msgid "User Roles"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:219
+#: classes/wp-persistent-login-dashboard.php:231
+msgid "Login Types"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:224
+#: classes/wp-persistent-login-dashboard.php:236
+msgid "Persistent Login:"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:225
+#: classes/wp-persistent-login-dashboard.php:237
+msgid "Users stay logged in automatically"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:231
+#: classes/wp-persistent-login-dashboard.php:243
+msgid "Standard Login:"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:232
+#: classes/wp-persistent-login-dashboard.php:244
+msgid "Users must log in again after 14 days"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:236
+msgid "Configure which roles have persistent login in the"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:236
+#: classes/premium/wp-persistent-login-dashboard-premium.php:281
+#: classes/premium/wp-persistent-login-dashboard-premium.php:542
+#: classes/premium/wp-persistent-login-dashboard-premium.php:545
+#: classes/wp-persistent-login-dashboard.php:325
+#: classes/wp-persistent-login-dashboard.php:558
+#: classes/wp-persistent-login-dashboard.php:561
+msgid "Persistent Login Settings"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:243
+#: classes/wp-persistent-login-dashboard.php:287
+msgid "Features"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:244
+#: classes/wp-persistent-login-dashboard.php:288
+msgid ""
+"Quickly enable or disable persistent login features using the settings "
+"below."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:260
+#: classes/wp-persistent-login-dashboard.php:304
+msgid "Keep users logged in automatically. The core functionality of this plugin."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:265
+#: classes/wp-persistent-login-dashboard.php:309
+msgid "Persistent Login is enabled. Click to disable."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:266
+#: classes/wp-persistent-login-dashboard.php:310
+msgid "Persistent Login is disabled. Click to enable."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:277
+#: classes/premium/wp-persistent-login-dashboard-premium.php:308
+#: classes/premium/wp-persistent-login-dashboard-premium.php:340
+#: classes/wp-persistent-login-dashboard.php:321
+#: classes/wp-persistent-login-dashboard.php:352
+#: classes/wp-persistent-login-dashboard.php:383
+#: classes/wp-persistent-login-dashboard.php:612
+#: classes/wp-persistent-login-dashboard.php:642
+#: classes/wp-persistent-login-dashboard.php:791
+msgid "On"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:278
+#: classes/premium/wp-persistent-login-dashboard-premium.php:309
+#: classes/premium/wp-persistent-login-dashboard-premium.php:341
+#: classes/wp-persistent-login-dashboard.php:322
+#: classes/wp-persistent-login-dashboard.php:353
+#: classes/wp-persistent-login-dashboard.php:384
+#: classes/wp-persistent-login-dashboard.php:613
+#: classes/wp-persistent-login-dashboard.php:643
+#: classes/wp-persistent-login-dashboard.php:792
+msgid "Off"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:283
+#: classes/premium/wp-persistent-login-dashboard-premium.php:316
+#: classes/premium/wp-persistent-login-dashboard-premium.php:349
+#: classes/wp-persistent-login-admin.php:47
+#: classes/wp-persistent-login-dashboard.php:327
+#: classes/wp-persistent-login-dashboard.php:359
+#: classes/wp-persistent-login-dashboard.php:392
+msgid "Settings"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:290
+#: classes/wp-persistent-login-dashboard.php:334
+#: classes/wp-persistent-login-settings.php:942
 msgid "Active Logins"
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:550
+#: classes/premium/wp-persistent-login-dashboard-premium.php:291
+#: classes/wp-persistent-login-dashboard.php:335
+msgid "Control the number of active logins users are allowed at one time."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:296
+#: classes/wp-persistent-login-dashboard.php:340
+msgid "Active Logins is enabled. Click to disable."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:297
+#: classes/wp-persistent-login-dashboard.php:341
+msgid "Active Logins is disabled. Click to enable."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:314
+#: classes/wp-persistent-login-dashboard.php:357
+msgid "Active Logins Settings"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:322
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1067
+#: classes/wp-persistent-login-dashboard.php:365
+#: classes/wp-persistent-login-login-history.php:561
+#: classes/wp-persistent-login-settings.php:948
+msgid "Login History"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:323
+#: classes/wp-persistent-login-dashboard.php:366
+msgid "Track login activity and notify users of new devices using their account."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:328
+#: classes/wp-persistent-login-dashboard.php:371
+msgid "Login History is enabled. Click to disable."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:329
+#: classes/wp-persistent-login-dashboard.php:372
+msgid "Login History is disabled. Click to enable."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:347
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1049
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1052
+#: classes/wp-persistent-login-dashboard.php:390
+#: classes/wp-persistent-login-dashboard.php:931
+#: classes/wp-persistent-login-dashboard.php:946
+#: classes/wp-persistent-login-settings.php:1102
+msgid "Login History Settings"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:441
+#: classes/wp-persistent-login-dashboard.php:427
+msgid ""
+"Are you sure you want to stop the current user count? The count data will "
+"be saved."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:498
+#: classes/wp-persistent-login-dashboard.php:470
+msgid "An error occurred while trying to stop the count. Please try again."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:546
+msgid "Configure how the persistent login functionality works across your site."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:551
+#: classes/wp-persistent-login-dashboard.php:567
+msgid ""
+"Persistent Login is currently disabled. Please enable it on the Dashboard "
+"for the settings below to take effect."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:561
+#: classes/wp-persistent-login-dashboard.php:577
+msgid "General Settings"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:566
+msgid "Hide Dashboard Statistics"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:569
+msgid "Hide usage statistics on the main WordPress Dashboard page."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:575
+msgid "Hide dashboard stats"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:577
+#: classes/premium/wp-persistent-login-dashboard-premium.php:580
+#: classes/premium/wp-persistent-login-dashboard-premium.php:602
+#: classes/premium/wp-persistent-login-dashboard-premium.php:605
+#: classes/premium/wp-persistent-login-dashboard-premium.php:641
+#: classes/premium/wp-persistent-login-dashboard-premium.php:644
+#: classes/premium/wp-persistent-login-dashboard-premium.php:849
+#: classes/premium/wp-persistent-login-dashboard-premium.php:852
+#: classes/premium/wp-persistent-login-dashboard-premium.php:972
+#: classes/premium/wp-persistent-login-dashboard-premium.php:975
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1083
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1086
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1128
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1131
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1157
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1160
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1229
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1232
+#: classes/wp-persistent-login-dashboard.php:958
+#: classes/wp-persistent-login-dashboard.php:978
+#: classes/wp-persistent-login-dashboard.php:1000
+msgid "Enabled"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:577
+#: classes/premium/wp-persistent-login-dashboard-premium.php:581
+#: classes/premium/wp-persistent-login-dashboard-premium.php:602
+#: classes/premium/wp-persistent-login-dashboard-premium.php:606
+#: classes/premium/wp-persistent-login-dashboard-premium.php:641
+#: classes/premium/wp-persistent-login-dashboard-premium.php:645
+#: classes/premium/wp-persistent-login-dashboard-premium.php:849
+#: classes/premium/wp-persistent-login-dashboard-premium.php:853
+#: classes/premium/wp-persistent-login-dashboard-premium.php:972
+#: classes/premium/wp-persistent-login-dashboard-premium.php:976
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1083
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1087
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1128
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1132
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1157
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1161
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1229
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1233
+#: classes/wp-persistent-login-dashboard.php:958
+#: classes/wp-persistent-login-dashboard.php:978
+#: classes/wp-persistent-login-dashboard.php:1000
+msgid "Disabled"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:590
+#: classes/wp-persistent-login-dashboard.php:592
+msgid "Allow Duplicate Sessions"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:593
+msgid "Allow users to have multiple active sessions on the same device."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:600
+msgid "Allow duplicate sessions"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:617
+#: classes/premium/wp-persistent-login-dashboard-premium.php:944
+msgid "User Role Settings"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:618
+msgid "Select which user roles should have persistent login enabled."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:622
+msgid "Enabled User Roles"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:624
+msgid "Only users with these roles will have persistent login functionality."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:657
+msgid "Login Duration Settings"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:658
+msgid "Set how long you would like each user role to remain logged in for. "
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:662
+msgid "Login Duration"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:664
+msgid "Note: Browsers allow a maximum of 400 days."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:693
+msgid "Days"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:697
+msgid "Hours"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:701
+msgid "Minutes"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:711
+msgid "Remember Me Checkbox Settings"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:712
+msgid "Control the \"Remember Me\" checkbox behavior on login forms."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:717
+msgid "Hide \"Remember Me\" Checkbox"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:720
+msgid ""
+"Hide the \"Remember Me\" checkbox and automatically enable persistent login "
+"for all users."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:726
+msgid "Hide Remember Me Checkbox"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:728
+#: classes/premium/wp-persistent-login-dashboard-premium.php:731
+#: classes/premium/wp-persistent-login-dashboard-premium.php:873
+#: classes/premium/wp-persistent-login-dashboard-premium.php:876
+#: classes/wp-persistent-login-dashboard.php:808
+#: classes/wp-persistent-login-dashboard.php:816
+msgid "Hidden"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:728
+#: classes/premium/wp-persistent-login-dashboard-premium.php:732
+#: classes/premium/wp-persistent-login-dashboard-premium.php:873
+#: classes/premium/wp-persistent-login-dashboard-premium.php:877
+#: classes/wp-persistent-login-dashboard.php:808
+#: classes/wp-persistent-login-dashboard.php:817
+msgid "Visible"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:740
+#: classes/wp-persistent-login-dashboard.php:650
+msgid "Session Management"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:743
+#: classes/wp-persistent-login-dashboard.php:653
+msgid ""
+"Need to log everyone out? Use this button to end all active sessions across "
+"your site."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:750
+#: classes/wp-persistent-login-dashboard.php:660
+msgid "Warning:"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:750
+#: classes/wp-persistent-login-dashboard.php:660
+msgid ""
+"This will log out ALL users, including yourself. You will need to log back "
+"in afterward."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:756
+#: classes/wp-persistent-login-dashboard.php:666
+msgid "End All Sessions"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:764
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1014
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1298
+#: classes/wp-persistent-login-dashboard.php:699
+#: classes/wp-persistent-login-dashboard.php:1102
+msgid "Save Settings"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:786
+#: classes/wp-persistent-login-dashboard.php:719
+msgid ""
+"Are you sure you want to end all sessions? This will log out ALL users "
+"including yourself."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:815
+#: classes/premium/wp-persistent-login-dashboard-premium.php:818
+#: classes/wp-persistent-login-dashboard.php:752
+#: classes/wp-persistent-login-settings.php:974
+msgid "Active Login Settings"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:819
+msgid ""
+"Control how many active login sessions users are allowed to have "
+"simultaneously."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:823
+#: classes/wp-persistent-login-dashboard.php:757
+msgid ""
+"Active Logins is currently disabled. Please enable it on the Dashboard for "
+"the settings below to take effect."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:833
+msgid "Active Login Control"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:838
+msgid "Limit Active Logins"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:841
+msgid "Enable limits on the number of active login sessions per user."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:847
+msgid "Enable Active Login Limits"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:862
+#: classes/premium/wp-persistent-login-dashboard-premium.php:871
+#: classes/wp-persistent-login-dashboard.php:800
+#: classes/wp-persistent-login-dashboard.php:806
+msgid "Hide Active Logins on Profile Page"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:865
+#: classes/wp-persistent-login-dashboard.php:801
+msgid "Hide the Active Logins heading and table from the WP Admin profile page."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:886
+msgid "When Limit is Reached"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:889
+msgid "Choose what happens when a user tries to login beyond their allowed limit."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:894
+msgid "Remove oldest session"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:895
+msgid "Let user select which session to end"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:896
+msgid "Reject new login"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:904
+msgid "Redirect Page"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:907
+msgid ""
+"Choose which page users are redirected to so they can select which session "
+"to end. This page should contain the [wppl-manage-sessions] shortcode or "
+"the Manage Sessions block."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:916
+msgid "Select a page&hellip;"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:925
+#: classes/wp-persistent-login-dashboard.php:767
+msgid "Login Limits"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:926
+msgid "Set the maximum number of active logins allowed per user."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:931
+msgid "Maximum Active Logins"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:934
+msgid "The maximum number of active login sessions a user can have."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:945
+msgid "Select which user roles should have active login limits applied."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:949
+msgid "Apply Limits to User Roles"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:951
+msgid "Active login limits will only be applied to users with these roles."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1053
+msgid "Configure login tracking and notification settings."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1057
+#: classes/wp-persistent-login-dashboard.php:936
+msgid ""
+"Login History is currently disabled. Please enable it on the Dashboard for "
+"the settings below to take effect."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1072
+msgid "Track Login History"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1075
+msgid "Keep a record of all user login activity and device information."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1081
+#: classes/wp-persistent-login-dashboard.php:950
+#: classes/wp-persistent-login-dashboard.php:956
+msgid "Enable Login History"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1096
+msgid "Clear Login History"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1099
+msgid "Remove all stored login history data from the database."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1104
+msgid "Clear History"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1112
+#: classes/wp-persistent-login-dashboard.php:990
+msgid "Allow users to see their Login History"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1115
+msgid "Users can view their login history through:"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1117
+msgid "The WP Admin Profile page"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1118
+msgid "The %s shortcode"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1119
+msgid "The User Login History block"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1126
+#: classes/wp-persistent-login-dashboard.php:998
+msgid "Enable User Login History Display"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1140
+msgid "New Login Notifications"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1141
+msgid "Send email notifications when users login from new devices."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1146
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1155
+#: classes/wp-persistent-login-dashboard.php:970
+#: classes/wp-persistent-login-dashboard.php:976
+msgid "Notify Users of New Logins"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1149
+msgid ""
+"Send an email notification when a user logs in from a new device or "
+"location."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1170
+#: classes/wp-persistent-login-dashboard.php:1016
+msgid "Email Subject"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1173
+msgid "Subject line for new login notification emails."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1184
+#: classes/wp-persistent-login-dashboard.php:1026
+msgid "Email Template"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1187
+msgid "Template for new login notification emails. Available placeholders:"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1212
+msgid "Inactivity Notifications"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1213
+msgid ""
+"Send email notifications to users who have been inactive for a specified "
+"period."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1218
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1227
+msgid "Notify Users of Inactivity"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1221
+msgid ""
+"Send an email notification when a user has been inactive for a specified "
+"number of days."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1242
+msgid "Inactivity Threshold (Days)"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1245
+msgid "Number of days of inactivity before sending a notification email."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1256
+msgid "Inactivity Email Subject"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1259
+msgid "Subject line for inactivity notification emails."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1270
+msgid "Inactivity Email Template"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1273
+msgid "Template for inactivity notification emails. Available placeholders:"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1311
+msgid ""
+"Are you sure you want to clear all login history? This action cannot be "
+"undone."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1331
+#: classes/wp-persistent-login-admin.php:108
+#: classes/wp-persistent-login-admin.php:162
+msgid "Security check failed"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1337
+#: classes/wp-persistent-login-admin.php:119
+#: classes/wp-persistent-login-admin.php:169
+msgid "You do not have sufficient permissions to perform this action."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1350
+msgid ""
+"User count started successfully! Please wait while the count is being "
+"processed. The page will update once the count is complete."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1354
+msgid ""
+"Failed to start user count. Please check that WP Cron is enabled and try "
+"again."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-dashboard-premium.php:1360
+#: classes/wp-persistent-login-admin.php:186
+msgid "Failed to start user count: %s"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-login-history-premium.php:237
+#: classes/wp-persistent-login-login-history.php:420
+msgid "Invalid user ID."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-login-history-premium.php:252
+#: classes/wp-persistent-login-login-history.php:437
+msgid "No login history found for this user."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-login-history-premium.php:260
+#: classes/premium/wp-persistent-login-login-history-premium.php:279
+#: classes/wp-persistent-login-login-history.php:445
+#: classes/wp-persistent-login-login-history.php:463
+msgid "Last login on device"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-login-history-premium.php:261
+#: classes/premium/wp-persistent-login-login-history-premium.php:280
+#: classes/wp-persistent-login-login-history.php:446
+#: classes/wp-persistent-login-login-history.php:464
+msgid "Last IP Address"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-login-history-premium.php:262
+#: classes/premium/wp-persistent-login-login-history-premium.php:281
+#: classes/wp-persistent-login-login-history.php:447
+#: classes/wp-persistent-login-login-history.php:465
+msgid "Browser/Device"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-login-history-premium.php:288
+#: classes/wp-persistent-login-login-history.php:471
+msgid "Showing last %d login attempts."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-login-history-premium.php:308
+#: classes/wp-persistent-login-login-history.php:491
+#: classes/wp-persistent-login-login-history.php:520
+msgid "Unknown Browser"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-login-history-premium.php:318
+#: classes/wp-persistent-login-active-logins.php:107
+#: classes/wp-persistent-login-login-history.php:503
+#: classes/wp-persistent-login-login-history.php:534
+msgid "on"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-login-history-premium.php:336
+#: classes/premium/wp-persistent-login-login-history-premium.php:428
+msgid "You must be logged in to view your login history."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-login-history-premium.php:446
+msgid "Login history display is currently disabled."
+msgstr ""
+
+#: classes/premium/wp-persistent-login-settings-premium.php:96
+#: classes/wp-persistent-login-settings.php:231
+msgid "Settings saved successfully!"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-settings-premium.php:129
+#: classes/wp-persistent-login-settings.php:257
+msgid "Active login settings saved successfully!"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-settings-premium.php:162
+#: classes/wp-persistent-login-settings.php:284
+msgid "Login history settings saved successfully!"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-settings-premium.php:700
+msgid "You have been inactive for a while"
+msgstr ""
+
+#: classes/premium/wp-persistent-login-settings-premium.php:754
+msgid ""
+"\r\n"
+"Hi,\r\n"
+"\r\n"
+"You have been inactive on our website for a while. If you would like to "
+"stay logged in, please visit the website again.\r\n"
+"\r\n"
+"Thanks,\r\n"
+"{{SITE_NAME}}\r\n"
+msgstr ""
+
+#: classes/wp-persistent-login-active-logins.php:64
+#: classes/wp-persistent-login-profile.php:153
+msgid " years ago"
+msgstr ""
+
+#: classes/wp-persistent-login-active-logins.php:65
+#: classes/wp-persistent-login-profile.php:154
+msgid " months ago"
+msgstr ""
+
+#: classes/wp-persistent-login-active-logins.php:66
+#: classes/wp-persistent-login-profile.php:155
+msgid " days ago"
+msgstr ""
+
+#: classes/wp-persistent-login-active-logins.php:67
+#: classes/wp-persistent-login-profile.php:156
+msgid " hours ago"
+msgstr ""
+
+#: classes/wp-persistent-login-active-logins.php:68
+#: classes/wp-persistent-login-profile.php:157
+msgid " mins ago"
+msgstr ""
+
+#: classes/wp-persistent-login-active-logins.php:69
+#: classes/wp-persistent-login-profile.php:158
+msgid "Active now"
+msgstr ""
+
+#: classes/wp-persistent-login-active-logins.php:223
+msgid "Unknown device"
+msgstr ""
+
+#: classes/wp-persistent-login-admin.php:130
+msgid "No user count is currently running."
+msgstr ""
+
+#: classes/wp-persistent-login-admin.php:139
+msgid "User count stopped successfully! The count data has been saved."
+msgstr ""
+
+#: classes/wp-persistent-login-admin.php:144
+msgid "Failed to stop user count: %s"
+msgstr ""
+
+#: classes/wp-persistent-login-admin.php:181
+msgid "User count started successfully!"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:98
+#: classes/wp-persistent-login-settings.php:958
 msgid ""
 "Persistent login will keep all users logged in automatically. For free. "
 "Forever."
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:586
-msgid "Keep users logged in for"
+#: classes/wp-persistent-login-dashboard.php:107
+#. translators: %s: Support page URL
+msgid "If you have any questions or need help, please visit our support page:"
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:589
-msgid "365 days"
+#: classes/wp-persistent-login-dashboard.php:115
+#. translators: %s: Review page URL
+msgid "If you like this plugin, please consider leaving a review:"
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:592
+#: classes/wp-persistent-login-dashboard.php:115
+msgid "Leave a review"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:127
 msgid ""
-"To change the remember me duration and which roles it applies to, please "
-"consider upgrading."
+"Notice: WP Cron is disabled. The user count below will not work without it. "
+"Persistent Login will still function normally. <br/>"
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:685
-msgid "Limit active logins"
+#: classes/wp-persistent-login-dashboard.php:128
+msgid "Please enable WP Cron to view logged in user metrics."
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:693
-msgid "Limit users to <strong>1 active login</strong>"
+#: classes/wp-persistent-login-dashboard.php:197
+msgid "Start Count"
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:696
+#: classes/wp-persistent-login-dashboard.php:249
 msgid ""
-"When a user reaches the active login limit, they will automatically be "
-"logged out from their oldest session."
+"Note: All user roles have persistent login in the free version. Upgrade to "
+"premium to configure which roles have persistent login."
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:701
+#: classes/wp-persistent-login-dashboard.php:257
+msgid "Try premium for 7 days, free"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:258
+msgid "Persistent Login is great, but we've made it even better!"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:260
 msgid ""
-"To change the active logins limit, which roles it applies to and let users "
-"select which session to end, please consider upgrading."
+"If you love Persistent Login, but want more control, have a look at the "
+"features in our premium version."
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:748
+#: classes/wp-persistent-login-dashboard.php:265
+msgid "7 Day Free Trial"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:272
+msgid "Purchase Premium"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:279
+msgid ""
+"Control which user roles are kept logged in, run login counts on demand and "
+"access advanced Active Login and Login History settings by <a "
+"href=\"%s\">upgrading to premium</a>."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:529
+msgid "An error occurred while trying to start the count. Please try again."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:562
+msgid ""
+"Configure how the persistent login functionality works across your site. By "
+"default, when the persistent login feature is enabled users sessions will "
+"last for 1 year."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:582
+msgid "Persistent Login Duration (days)"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:583
+msgid "This setting is fixed to 1 year for all user roles."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:593
+msgid ""
+"When enabled, users can have multiple persistent logins across different "
+"devices."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:599
+#: classes/wp-persistent-login-dashboard.php:603
+msgid "Duplicate Sessions is enabled. Click to disable."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:600
+#: classes/wp-persistent-login-dashboard.php:604
+msgid "Duplicate Sessions is disabled. Click to enable."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:622
+msgid "Hide Dashboard Stats"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:623
+msgid ""
+"When enabled, user count statistics will be hidden from the WordPress "
+"dashboard."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:629
+#: classes/wp-persistent-login-dashboard.php:633
+msgid "Dashboard Stats are hidden. Click to show."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:630
+#: classes/wp-persistent-login-dashboard.php:634
+msgid "Dashboard Stats are visible. Click to hide."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:674
+msgid "Premium Options"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:677
+msgid "Upgrade to Premium to customise how persistent login cookies work:"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:679
+msgid "Control which user roles get persistent login cookies and which don't"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:680
+msgid "Customise the cookie expiration time, up to 400 days"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:681
+msgid "Set different cookie durations for different user roles"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:686
+#: classes/wp-persistent-login-dashboard.php:892
+#: classes/wp-persistent-login-dashboard.php:1089
+msgid "Upgrade to Premium"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:691
+#: classes/wp-persistent-login-dashboard.php:895
+#: classes/wp-persistent-login-dashboard.php:1094
+msgid "Premium"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:771
+msgid "Limit users to 1 active login"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:772
+msgid "When enabled, users will be limited to 1 active login session at a time."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:778
+#: classes/wp-persistent-login-dashboard.php:782
+msgid "Limit Active Logins is enabled. Click to disable."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:779
+#: classes/wp-persistent-login-dashboard.php:783
+msgid "Limit Active Logins is disabled. Click to enable."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:825
+msgid "When Login Limit is Reached"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:829
+msgid "Login Limit Action"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:830
+msgid ""
+"Choose what happens when a user tries to log in and already has an active "
+"session."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:836
+#: classes/wp-persistent-login-settings.php:1028
+msgid "Automatically end the oldest active login for the user."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:842
+#: classes/wp-persistent-login-settings.php:1032
+msgid "Block new logins if active login limit reached."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:849
+#: classes/wp-persistent-login-settings.php:1062
 msgid "Manage Active Logins"
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:752
+#: classes/wp-persistent-login-dashboard.php:852
+#: classes/wp-persistent-login-settings.php:1066
 msgid ""
 "You can manage your own active logins from your profile page in the "
 "dashboard."
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:757
+#: classes/wp-persistent-login-dashboard.php:857
+#: classes/wp-persistent-login-settings.php:1071
 msgid "Manage your active logins"
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:761
+#: classes/wp-persistent-login-dashboard.php:864
+#: classes/wp-persistent-login-settings.php:1075
 msgid "Upgrade"
 msgstr ""
 
-#: classes/wp-persistent-login-settings.php:767
+#: classes/wp-persistent-login-dashboard.php:871
+#: classes/wp-persistent-login-settings.php:1081
 msgid ""
 "To manage all active logins & allow users to manage their own active logins "
 "from the front-end, please consider upgrading."
 msgstr ""
 
-#: classes/wp-persistent-login-user-count.php:64
+#: classes/wp-persistent-login-dashboard.php:880
+msgid "Advanced Active Login Control"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:883
+msgid "Upgrade to Premium for advanced active login controls:"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:885
+msgid "Select how many active logins users can have"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:886
+msgid "Allow users to select which login session to end when limit is reached"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:887
+msgid "Allow users to view their login history on the front-end"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:888
+msgid ""
+"Allow users to manage their own sessions on the front-end with blocks and "
+"shortcodes"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:902
+msgid "Save Changes"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:951
+msgid ""
+"When enabled, the plugin will track login activity across different devices "
+"for each user."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:961
+#: classes/wp-persistent-login-dashboard.php:981
+#: classes/wp-persistent-login-dashboard.php:1003
+msgid "ON"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:962
+#: classes/wp-persistent-login-dashboard.php:982
+#: classes/wp-persistent-login-dashboard.php:1004
+msgid "OFF"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:971
+msgid ""
+"When enabled, users will receive an email notification when their account "
+"is accessed from a new device."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:992
+msgid "Users can view their login history on their WP Admin Profile page."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1012
+msgid "Email Notification Settings"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1017
+msgid "The subject line for login notification emails."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1028
+msgid ""
+"Customize the email template sent to users when a new device login is "
+"detected."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1030
+msgid "Available variables:"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1051
+msgid "Login History Management"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1054
+msgid ""
+"Need to clear all login history data? Use this button to empty the login "
+"history table."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1061
+msgid ""
+"This action cannot be undone. All login history data will be permanently "
+"deleted."
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1067
+msgid "Empty Login History"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1076
+msgid "Premium Login History Features"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1079
+msgid "Upgrade to Premium to unlock advanced login history features:"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1081
+msgid ""
+"Account Inactivity Emails: Notify users if they haven't loggged into your "
+"website for X days"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1082
+msgid "Allow users to view their login history on the front-end with shortcodes"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1083
+msgid "Block to display users login history on any page"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1084
+msgid "Enhanced profile page integration with detailed login information"
+msgstr ""
+
+#: classes/wp-persistent-login-dashboard.php:1117
+msgid ""
+"Are you sure you want to clear all login history data? This action cannot "
+"be undone."
+msgstr ""
+
+#: classes/wp-persistent-login-email.php:59
+#: classes/wp-persistent-login-email.php:172
+msgid "Test email sent!"
+msgstr ""
+
+#: classes/wp-persistent-login-email.php:62
+#: classes/wp-persistent-login-email.php:175
+msgid "Test email failed to send"
+msgstr ""
+
+#: classes/wp-persistent-login-login-history.php:329
+msgid "New Login Detected on your account"
+msgstr ""
+
+#: classes/wp-persistent-login-login-history.php:531
+msgid "Unknown OS"
+msgstr ""
+
+#: classes/wp-persistent-login-profile.php:106
+msgid "Unknown Device"
+msgstr ""
+
+#: classes/wp-persistent-login-profile.php:219
+msgid "Active Logins - Persistent Login"
+msgstr ""
+
+#: classes/wp-persistent-login-profile.php:223
+msgid "Select the active logins you want to end, and click update profile"
+msgstr ""
+
+#: classes/wp-persistent-login-profile.php:234
+#: classes/wp-persistent-login-profile.php:251
+msgid "Session Details"
+msgstr ""
+
+#: classes/wp-persistent-login-profile.php:237
+#: classes/wp-persistent-login-profile.php:267
+msgid "Last Active"
+msgstr ""
+
+#: classes/wp-persistent-login-profile.php:240
+#: classes/wp-persistent-login-profile.php:279
+msgid "Manage"
+msgstr ""
+
+#: classes/wp-persistent-login-profile.php:255
+msgid "IP Address: "
+msgstr ""
+
+#: classes/wp-persistent-login-profile.php:260
+msgid "Approximate location: "
+msgstr ""
+
+#: classes/wp-persistent-login-profile.php:273
+msgid "(this device)"
+msgstr ""
+
+#: classes/wp-persistent-login-profile.php:305
+msgid "You don't have any active logins at the moment."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:112
+msgid "%s has been %s"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:114
+msgid "enabled"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:114
+msgid "disabled"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:118
+msgid "Failed to update settings"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:700
+msgid "New login detected to your account"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:717
+msgid ""
+"\r\n"
+"Hi,\r\n"
+"\r\n"
+"This is an email notification to let you know that you have been logged in "
+"from a new device, browser or location on your {{SITE_NAME}} account. \r\n"
+"\t\t\t\r\n"
+"If you have just logged in, you can safely ignore this email. \r\n"
+"\t\t\t\r\n"
+"If you did not login, we recommend that you login and review your active "
+"logins and update your password. \r\n"
+"\t\t\t\r\n"
+"New Login Details:\r\n"
+"Device: {{DEVICE_DETAILS}}\r\n"
+"IP Address: {{IP_ADDRESS}}\r\n"
+"Date & Time: {{TIMESTAMP}}\r\n"
+"\r\n"
+"Thanks,\r\n"
+"{{SITE_NAME}}\r\n"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:800
+msgid "Usage"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:808
+msgid ""
+"Notice: WP Cron is disabled. The user count below will not work without it. "
+"Persistent Login will still function normally. Please enable WP Cron to "
+"view logged in user metrics."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:823
+msgid "Usage Breakdown:"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:831
+msgid ""
+"Did you know you can control which user roles are kept logged in by "
+"upgrading?"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:854
+msgid ""
+"If you end all sessions, all users will be logged out of the website "
+"(including you)."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:892
+msgid "Persistent Login has been updated to the latest database version!"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:906
+msgid "Free Forever Plan"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:911
+msgid "My Account"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:981
+msgid "Control how many active logins users can have at any one time."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:999
+msgid "Limit active logins"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1007
+msgid "Limit users to <strong>1 active login</strong>"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1010
+msgid ""
+"When a user reaches the active login limit, they will automatically be "
+"logged out from their oldest session."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1015
+msgid ""
+"To change the active logins limit, which roles it applies to and let users "
+"select which session to end, please consider upgrading."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1039
+msgid "Limit reached logic"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1073
+msgid "or"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1093
+msgid "Save Active Login Settings"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1109
+msgid ""
+"Store login history and notify users of logins from new devices for "
+"improved security."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1127
+#: classes/wp-persistent-login-settings.php:1135
+msgid "Collect login history"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1139
+msgid "When enabled, your website will start collecting login history data."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1154
+msgid "Notify users of new logins"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1162
+msgid "Send users an email when they login from a new device or browser."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1166
+msgid ""
+"When selected, the email template below will be sent to users when a login "
+"from a new device is detected. If unchecked, no email will be sent."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1178
+msgid "New login detected email notification template"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1188
+msgid "New login detected on {{SITE_NAME}}"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1201
+msgid "Shortcodes"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1204
+msgid "The date and time of the new login."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1205
+msgid "The browser and device details of the new login."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1206
+msgid "The IP address of the new login."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1207
+msgid "The title of the website from Settings > General."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1208
+msgid "The email address of the user."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1209
+msgid "The username of the user."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1210
+msgid "The display name of the user."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1211
+msgid "The first name of the user."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1212
+msgid "The last name of the user."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1216
+msgid "Test email notification template"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1221
+msgid "Send Test Email"
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1228
+msgid "Sends a test email using the data from your current login session."
+msgstr ""
+
+#: classes/wp-persistent-login-settings.php:1242
+msgid "Save Login History Settings"
+msgstr ""
+
+#: classes/wp-persistent-login-user-count.php:100
 msgid "Once every minute"
 msgstr ""
 
-#: classes/wp-persistent-login-user-count.php:150
-msgid ""
-"User count is currently running. Figures below will update once the count "
-"has completed. The %s role is being counted now."
+#: classes/wp-persistent-login-user-count.php:268
+msgid "The logged in user count is currently running. "
 msgstr ""
 
-#: classes/wp-persistent-login-user-count.php:236
+#: classes/wp-persistent-login-user-count.php:270
+msgid "The %s role is being counted now."
+msgstr ""
+
+#: classes/wp-persistent-login-user-count.php:500
 msgid "user"
 msgstr ""
 
-#: classes/wp-persistent-login-user-count.php:236
+#: classes/wp-persistent-login-user-count.php:500
 msgid "users"
 msgstr ""
 
-#: classes/wp-persistent-login-user-count.php:237
+#: classes/wp-persistent-login-user-count.php:501
 msgid "is "
 msgstr ""
 
-#: classes/wp-persistent-login-user-count.php:237
+#: classes/wp-persistent-login-user-count.php:501
 msgid "are "
 msgstr ""
 
-#: classes/wp-persistent-login-user-count.php:240
-msgid "<strong>%d %s</strong> %s being kept logged into your website."
+#: classes/wp-persistent-login-user-count.php:504
+msgid "%d %s %s being kept logged into your website."
 msgstr ""
 
-#: classes/wp-persistent-login-user-count.php:265
-msgid "User count is currently running. The previous loggged in user count was %d."
+#: classes/wp-persistent-login-user-count.php:530
+msgid "User count is currently running. The previous logged in user count was %d."
 msgstr ""
 
-#: classes/wp-persistent-login-user-count.php:339
+#: classes/wp-persistent-login-user-count.php:536
+msgid "User count is currently running."
+msgstr ""
+
+#: classes/wp-persistent-login-user-count.php:611
+msgid "%s users have persistent login enabled - they stay logged in automatically"
+msgstr ""
+
+#: classes/wp-persistent-login-user-count.php:617
+msgid ""
+"%s users have standard WordPress login duration - they must log in again "
+"after expiry"
+msgstr ""
+
+#: classes/wp-persistent-login-user-count.php:639
 msgid "Logins not counted yet."
 msgstr ""
 
-#: classes/wp-persistent-login-user-count.php:382
+#: classes/wp-persistent-login-user-count.php:682
 msgid "The previous logged in user count was: %d"
 msgstr ""
 
-#: classes/wp-persistent-login-user-count.php:415
+#: classes/wp-persistent-login-user-count.php:711
 msgid "Next automated logged in count: Approximately %d hours"
 msgstr ""
 
-#. Plugin URI of the plugin/theme
+#: classes/wp-persistent-login-user-count.php:861
+msgid ""
+"The user count was restarted because the current role transient had been "
+"deleted."
+msgstr ""
+
+#: classes/wp-persistent-login-user-count.php:885
+msgid ""
+"The user count was restarted because the temporary user count transient had "
+"been deleted."
+msgstr ""
+
+#. Author URI of the plugin/theme
 msgid "https://persistentlogin.com/"
 msgstr ""
 
@@ -581,8 +1762,4 @@ msgstr ""
 
 #. Author of the plugin/theme
 msgid "Luke Seager"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "https://lukeseager.com/"
 msgstr ""

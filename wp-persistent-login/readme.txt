@@ -4,12 +4,12 @@ Donate link:
 Tags: login, active logins, session management, remember me, login history
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 3.1.5
+Stable tag: 3.1.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Persistent Login keeps users logged into your website, limits the number of active logins allowed at one time and alerts users of new devices logging into their account.
+Keep users logged in forever, limit the number of active logins allowed at one time, and alert users of new devices logging into their account.
 
 == Description ==
 
@@ -56,6 +56,7 @@ The premium plan offers the following features:
 ##### Premium Persistent Login Features
 * Hide the 'Remember Me' checkbox, so that users are always remembered
 * Manage which user roles have persistent login
+* Manage login durations per user role
 * Set how long users are kept logged in for (up to 400 days)
 * Session management for users: Users can see all logins with Block Editor and Shortcode support
 * Session management for admins: End any users session from the admin area quickly and easily
@@ -144,7 +145,7 @@ Yes. The free forever version is and always will be free. All of your users will
 
 A premium version of the plugin is available if you want to:
 * Manage which user roles have persistent login and active login limits
-* Set how long users are kept logged in for (up to 1 year)
+* Set how long users are kept logged in for based on their user role (up to 1 year)
 * Control the number of active logins users are allowed to have
 * Allow users to end specific sessions when they reach their maximum login limit
 * Allows you to hide the 'Remember Me' checkbox, so that users are always remembered
@@ -165,6 +166,11 @@ Visit [persistentlogin.com](https://persistentlogin.com) to learn more.
 5. Active Login settings (premium)
 
 == Changelog == 
+
+= 3.1.6 =
+* Improvement: Updates to the settings UI to make updates easier
+* New (Premium): Ability to set persistent login durations per role for complete control.
+* Security update: Reverting Freemius back to Composer installation after security patch.
 
 = 3.1.5 =
 * Security Update: Freemius security patch.

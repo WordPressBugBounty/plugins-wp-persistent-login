@@ -218,11 +218,15 @@ function sendInactivityTestEmail() {
 let formHasUnsavedChanges = false;
 
 function trackFormChanges() {
+
+    jQuery('form.settings-grid').addClass('unsaved-changes');
+
     // Mark the form as having unsaved changes
     formHasUnsavedChanges = true;
 }
 
 function resetFormChangesFlag() {
+    jQuery('form.settings-grid').removeClass('unsaved-changes');
     // Reset the form changes flag
     formHasUnsavedChanges = false;
 }
@@ -253,6 +257,7 @@ function handleFeatureToggle() {
     var featureBox = toggleSwitch.closest('.feature-box');
     
     // Mark that we have unsaved changes
+    console.log('handleFeatureToggle called for feature: ' + feature);
     trackFormChanges();
     
     // Update screen reader text
@@ -454,6 +459,7 @@ jQuery(document).ready(function () {
 
     // Track changes on input fields, select dropdowns, and radio buttons
     jQuery('input:not([type="submit"]), select, textarea, input[type="radio"]').on('change', function() {
+        console.log('Form field changed: ', this);
         trackFormChanges();
     });
 
@@ -510,6 +516,7 @@ jQuery(document).ready(function () {
 
 // Extend the document ready function to handle our custom settings toggles
 jQuery(document).ready(function($) {
+
     // Handle toggle switches on the settings page
     var settingsToggles = $('#duplicate-sessions-toggle, #hide-dashboard-stats-toggle, #limit-active-logins-toggle');
     
@@ -551,6 +558,7 @@ jQuery(document).ready(function($) {
             var labelId = toggleId.replace('-toggle', '-label');
             
             // Mark that we have unsaved changes
+            console.log('Toggle changed: ', toggleId, 'Checked: ', isChecked);
             trackFormChanges();
             
             // Update toggle text visibility
@@ -558,7 +566,8 @@ jQuery(document).ready(function($) {
                 toggleSwitch.siblings('.toggle-text-off').hide();
                 toggleSwitch.siblings('.toggle-text-on').show();
             } else {
-                toggleSwitch.siblings('.toggle-text-on').hide();                toggleSwitch.siblings('.toggle-text-off').show();
+                toggleSwitch.siblings('.toggle-text-on').hide();                
+                toggleSwitch.siblings('.toggle-text-off').show();
             }
             
             // Update screen reader text
@@ -585,4 +594,34 @@ jQuery(document).ready(function($) {
             $('#' + labelId).text(screenReaderText);
         });
     }
+});
+
+
+// Hide/show .role-duration-{role} based on the corresponding user role checkbox
+function updateRoleDurationVisibility() {
+    jQuery('.persistent-login-user-role').each(function() {
+        var role = jQuery(this).val();
+        var isChecked = jQuery(this).prop('checked');
+        if (isChecked) {
+            jQuery('.role-duration-' + role).removeClass('hidden').addClass('visible');
+        } else {
+            jQuery('.role-duration-' + role).removeClass('visible').addClass('hidden');
+        }
+    });
+}
+
+jQuery(document).ready(function($) {
+    
+    updateRoleDurationVisibility();
+
+    jQuery('.persistent-login-user-role').on('change', function() {
+        var role = jQuery(this).val();
+        var isChecked = jQuery(this).prop('checked');
+        if (isChecked) {
+            jQuery('.role-duration-' + role).removeClass('hidden').addClass('visible');
+        } else {
+            jQuery('.role-duration-' + role).removeClass('visible').addClass('hidden');
+        }
+    });
+
 });

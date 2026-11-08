@@ -559,7 +559,7 @@ class WP_Persistent_Login_Dashboard {
         ?>
 
                 <h2><?php _e('Persistent Login Settings', 'wp-persistent-login'); ?></h2>
-                <p><?php _e('Configure how the persistent login functionality works across your site.', 'wp-persistent-login'); ?></p>
+                <p><?php _e('Configure how the persistent login functionality works across your site. By default, when the persistent login feature is enabled users sessions will last for 1 year.', 'wp-persistent-login'); ?></p>
 
                 <!-- Warning to use if Persistent Login is not enabled -->
                 <?php if( !isset($persistent_login_features['enablePersistentLogin']) || $persistent_login_features['enablePersistentLogin'] !== '1' ) : ?>
@@ -576,6 +576,17 @@ class WP_Persistent_Login_Dashboard {
                     <div class="wppl-box-outline">
                         <h3><?php _e('General Settings', 'wp-persistent-login'); ?></h3>
                         
+                        <div class="setting-row">
+                            
+                            <div class="setting-label">
+                                <label for="duplicate-sessions"><?php _e('Persistent Login Duration (days)', 'wp-persistent-login'); ?></label>
+                                <p class="setting-description"><?php _e('This setting is fixed to 1 year for all user roles.', 'wp-persistent-login'); ?></p>
+                            </div>
+                            <div class="setting-control">
+                                <input type="number" value="365" min="365" max="365" readonly>
+                            </div>
+                        </div>
+
                         <div class="setting-row">
                             <div class="setting-label">
                                 <label for="duplicate-sessions"><?php _e('Allow Duplicate Sessions', 'wp-persistent-login'); ?></label>
@@ -660,13 +671,14 @@ class WP_Persistent_Login_Dashboard {
                     <?php if (WPPL_PR === false) : ?>
                         <div class="wppl-box-outline premium-feature">
                             
-                            <h3><?php _e('Cookie Settings', 'wp-persistent-login'); ?></h3>
+                            <h3><?php _e('Premium Options', 'wp-persistent-login'); ?></h3>
                             
                             <div class="premium-feature-content">
-                                <p><?php _e('Upgrade to Premium to customize how persistent login cookies work:', 'wp-persistent-login'); ?></p>
+                                <p><?php _e('Upgrade to Premium to customise how persistent login cookies work:', 'wp-persistent-login'); ?></p>
                                 <ul class="premium-feature-list">
+                                    <li><?php _e('Control which user roles get persistent login cookies and which don\'t', 'wp-persistent-login'); ?></li>
                                     <li><?php _e('Customise the cookie expiration time, up to 400 days', 'wp-persistent-login'); ?></li>
-                                    <li><?php _e('Control which user roles get persistent login and which don\'t', 'wp-persistent-login'); ?></li>
+                                    <li><?php _e('Set different cookie durations for different user roles', 'wp-persistent-login'); ?></li>
                                 </ul>
                                 
                                 <a href="<?php echo WPPL_UPGRADE_PAGE; ?>" class="button button-primary upgrade-button">
@@ -1068,7 +1080,7 @@ class WP_Persistent_Login_Dashboard {
                                 <ul class="premium-feature-list">
                                     <li><?php _e('Account Inactivity Emails: Notify users if they haven\'t loggged into your website for X days', 'wp-persistent-login'); ?></li>
                                     <li><?php _e('Allow users to view their login history on the front-end with shortcodes', 'wp-persistent-login'); ?></li>
-                                    <li><?php _e('Gutenberg block for displaying user login history on any page', 'wp-persistent-login'); ?></li>
+                                    <li><?php _e('Block to display users login history on any page', 'wp-persistent-login'); ?></li>
                                     <li><?php _e('Enhanced profile page integration with detailed login information', 'wp-persistent-login'); ?></li>
                                 </ul>
                                 
