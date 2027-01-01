@@ -3,6 +3,8 @@
 /**
  * Database upgrade routines for Persistent Login.
  */
+// If this file is called directly, abort.
+defined( 'ABSPATH' ) || exit;
 /**
  * persistent_login_update_db_check
  *
@@ -93,6 +95,26 @@ function persistent_login_cleanup_duplicate_sessions_for_user(  $user_id  ) {
 }
 
 /**
+ * persistent_login_widen_login_history_ip
+ *
+ * Widens the ip column of the login history table so full IPv6 addresses fit.
+ * Does nothing if the table hasn't been created. Safe to run more than once.
+ *
+ * @since 3.1.7
+ * @return void
+ */
+function persistent_login_widen_login_history_ip() {
+    global $wpdb;
+    $table = $wpdb->prefix . 'wppl_login_history';
+    // the table only exists if login history has been enabled at some point
+    $table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
+    if ( $table_exists ) {
+        // table names can't be prepared, this one is only made from the db prefix and a fixed string
+        $wpdb->query( "ALTER TABLE `{$table}` MODIFY ip VARCHAR(45) NOT NULL" );
+    }
+}
+
+/**
  * persistent_login_update_db
  *
  * @param  mixed $persistent_login_db_version
@@ -109,7 +131,7 @@ function persistent_login_update_db(  $persistent_login_db_version  ) {
         // fetch charset for db
         $charset_collate = $wpdb->get_charset_collate();
         // run query
-        $table_update = $wpdb->query( "\r\n                    ALTER TABLE {$table} \r\n                    ADD `ip` INT(11) NOT NULL AFTER `login_key`,\r\n                    ADD `user_agent` varchar(255) NOT NULL AFTER `ip`\r\n                " );
+        $table_update = $wpdb->query( "\n                    ALTER TABLE {$table} \n                    ADD `ip` INT(11) NOT NULL AFTER `login_key`,\n                    ADD `user_agent` varchar(255) NOT NULL AFTER `ip`\n                " );
         // update db version option
         update_option( 'persistent_login_db_version', '1.1.3' );
         $persistent_login_db_version = '1.1.3';
@@ -125,7 +147,7 @@ function persistent_login_update_db(  $persistent_login_db_version  ) {
         // fetch charset for db
         $charset_collate = $wpdb->get_charset_collate();
         // run query
-        $table_update = $wpdb->query( "\r\n                    ALTER TABLE {$table} \r\n                    ADD `timestamp` CHAR(19) NOT NULL AFTER `user_agent`\r\n                " );
+        $table_update = $wpdb->query( "\n                    ALTER TABLE {$table} \n                    ADD `timestamp` CHAR(19) NOT NULL AFTER `user_agent`\n                " );
         // update db version option
         update_option( 'persistent_login_db_version', '1.2.3' );
         $persistent_login_db_version = '1.2.3';
@@ -138,8 +160,7 @@ function persistent_login_update_db(  $persistent_login_db_version  ) {
         $tableRef = WPPL_DATABASE_NAME;
         $table = $wpdb->prefix . $tableRef;
         // drop the table, we don't need it anymore!
-        $sql = "DROP TABLE IF EXISTS {$table};";
-        $drop = $wpdb->query( $sql );
+        $drop = $wpdb->query( "DROP TABLE IF EXISTS {$table};" );
         if ( $drop ) {
             // update db version option
             update_option( 'persistent_login_db_version', '1.3.0' );
@@ -157,10 +178,11 @@ function persistent_login_update_db(  $persistent_login_db_version  ) {
         if ( $current_settings ) {
             // now delete the old free option, not needed anymore
             delete_option( 'persistent_login_options_user_access' );
-            // update db version option
-            update_option( 'persistent_login_db_version', '1.3.10' );
-            $persistent_login_db_version = '1.3.10';
         }
+        // update db version option, even if there were no old settings to move,
+        // otherwise the install would stay on 1.3.0 and never get the later updates
+        update_option( 'persistent_login_db_version', '1.3.10' );
+        $persistent_login_db_version = '1.3.10';
     }
     // 1.3.10 update
     if ( $persistent_login_db_version === '1.3.10' ) {
@@ -243,19 +265,26 @@ function persistent_login_update_db(  $persistent_login_db_version  ) {
         // Priority for each flag:
         // 1. Existing camelCase key.
         // 2. Legacy snake_case key (if applicable).
-        // 3. Sensible default.
+        // 3. The current flag, if it has already been saved in the dashboard.
+        // 4. The version 2 setting. There were no feature flags then, so anything that was in use stays on.
+        // 5. Sensible default.
         $rebuilt_options = array();
+        $current_options = get_option( $new_option_name, array() );
+        $version_2_options = get_option( 'persistent_login_options' );
         $feature_map = array(
             'enablePersistentLogin' => array(
                 'legacy'  => 'enable_persistent_login',
+                'setting' => null,
                 'default' => '1',
             ),
             'enableActiveLogins'    => array(
                 'legacy'  => 'enable_active_logins',
+                'setting' => 'limitActiveLogins',
                 'default' => '0',
             ),
             'enableLoginHistory'    => array(
                 'legacy'  => null,
+                'setting' => 'enableLoginHistory',
                 'default' => '0',
             ),
         );
@@ -266,6 +295,12 @@ function persistent_login_update_db(  $persistent_login_db_version  ) {
             } elseif ( !empty( $meta['legacy'] ) && isset( $existing_options[$meta['legacy']] ) ) {
                 // Use legacy snake_case value if present.
                 $rebuilt_options[$camel_key] = $existing_options[$meta['legacy']];
+            } elseif ( isset( $current_options[$camel_key] ) ) {
+                // The owner has already used this switch, so keep their choice.
+                $rebuilt_options[$camel_key] = $current_options[$camel_key];
+            } elseif ( !empty( $meta['setting'] ) && !empty( $version_2_options[$meta['setting']] ) ) {
+                // The feature was in use before there were feature flags.
+                $rebuilt_options[$camel_key] = '1';
             } else {
                 // Fallback to default.
                 $rebuilt_options[$camel_key] = $meta['default'];
@@ -291,6 +326,13 @@ function persistent_login_update_db(  $persistent_login_db_version  ) {
         $persistent_login_db_version = '3.0.5';
     }
     // 3.0.5 cleanup
+    // Widen the login history ip column so full IPv6 addresses fit.
+    if ( $persistent_login_db_version === '3.0.5' ) {
+        persistent_login_widen_login_history_ip();
+        update_option( 'persistent_login_db_version', '3.1.7' );
+        $persistent_login_db_version = '3.1.7';
+    }
+    // 3.1.7 update
     // Return true to indicate that the update was performed
     return true;
 }

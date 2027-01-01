@@ -9,7 +9,9 @@
  *   Author URI:  https://persistentlogin.com/
  * 	 Text Domain: wp-persistent-login
  *   Domain Path: /languages
- *   Version: 3.1.6
+ *   Version: 3.1.7
+ *   License: GPLv2 or later
+ *   License URI: http://www.gnu.org/licenses/gpl-2.0.html
  *
  *
  */
@@ -36,16 +38,15 @@ if ( function_exists( 'persistent_login' ) ) {
     persistent_login()->set_basename( false, __FILE__ );
 } else {
     // definitions to use throughout application.
-    define( 'WPPL_DATABASE_VERSION', '3.0.5' );
+    define( 'WPPL_DATABASE_VERSION', '3.1.7' );
     define( 'WPPL_DATABASE_NAME', 'persistent_logins' );
     define( 'WPPL_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
     define( 'WPPL_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
     define( 'WPPL_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
     define( 'WPPL_SETTINGS_AREA', get_admin_url() . 'users.php' );
     define( 'WPPL_SETTINGS_PAGE', WPPL_SETTINGS_AREA . '?page=wp-persistent-login' );
-    define( 'WPPL_ACCOUNT_PAGE', get_admin_url() . 'admin.php?page=wp-persistent-login-account' );
-    define( 'WPPL_UPGRADE_PAGE', WPPL_SETTINGS_AREA . '?billing_cycle=annual&page=wp-persistent-login-pricing' );
-    define( 'WPPL_TRIAL_UPGRADE_PAGE', WPPL_SETTINGS_AREA . '?billing_cycle=annual&trial=true&page=wp-persistent-login-pricing' );
+    // the account, pricing and contact pages aren't always there, see WP_Persistent_Login_Links
+    define( 'WPPL_SUPPORT_FORUM', 'https://wordpress.org/support/plugin/wp-persistent-login/' );
     define( 'WPPL_REVIEW_PAGE', 'https://wordpress.org/support/plugin/wp-persistent-login/reviews/#new-post' );
     define( 'WPPL_TEXT_DOMAIN', 'wp-persistent-login' );
     // load composor packages.
@@ -71,7 +72,6 @@ if ( function_exists( 'persistent_login' ) ) {
     // secondary definitions used throughout application.
     $wppl_pr_enabled = false;
     define( 'WPPL_PR', $wppl_pr_enabled );
-    define( 'WPPL_SUPPORT_PAGE', 'https://wordpress.org/support/plugin/wp-persistent-login/' );
     new WP_Persistent_Login();
     new WP_Persistent_Login_Admin();
     new WP_Persistent_Login_Profile();
@@ -79,6 +79,7 @@ if ( function_exists( 'persistent_login' ) ) {
     new WP_Persistent_Login_Login_History();
     new WP_Persistent_Login_Email();
     new WP_Persistent_Login_User_Count();
+    new WP_Persistent_Login_Links();
     /**
      * Action hook to execute after Persistent Login plugin init.
      *

@@ -64,7 +64,7 @@ class WP_Persistent_Login_Admin {
 			'users.php', 
 			'Persistent Login', 
 			'Persistent Login', 
-			'administrator',
+			'manage_options', // the same capability that every setting needs
 			'wp-persistent-login', 
 			array($this, 'display_settings_page')
 		); 
@@ -78,7 +78,7 @@ class WP_Persistent_Login_Admin {
      */
     public function display_settings_page() {
         $default_tab = NULL;
-        $tab = isset($_GET['tab']) ? $_GET['tab'] : $default_tab;
+        $tab = isset($_GET['tab']) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : $default_tab;
         
         $dashboard = new WP_Persistent_Login_Dashboard();
           if ($tab === 'persistent-login') {
@@ -135,12 +135,16 @@ class WP_Persistent_Login_Admin {
             // Stop the count and update the user count breakdown
             $count->stop_count(true);
 
+            // don't start it again when the dashboard is reloaded
+            $count->postpone_overdue_count();
+
             wp_send_json_success( array(
                 'message' => __( 'User count stopped successfully! The count data has been saved.', 'wp-persistent-login' )
             ) );
 
         } catch ( Exception $e ) {
             wp_send_json_error( array( 
+                /* translators: %s: what went wrong */
                 'message' => sprintf( __( 'Failed to stop user count: %s', 'wp-persistent-login' ), $e->getMessage() )
             ) );
         }
@@ -183,6 +187,7 @@ class WP_Persistent_Login_Admin {
 
         } catch ( Exception $e ) {
             wp_send_json_error( array( 
+                /* translators: %s: what went wrong */
                 'message' => sprintf( __( 'Failed to start user count: %s', 'wp-persistent-login' ), $e->getMessage() )
             ) );
         }

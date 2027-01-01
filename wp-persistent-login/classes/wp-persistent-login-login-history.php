@@ -22,8 +22,10 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
 	 */
 	public function __construct() {
 
-        // call the parent constructor to initialise the device_id
-        parent::__construct();
+        // Read the device cookie. The parent constructor isn't called here because it registers
+        // the persistent login hooks, which are already registered by the core class. Registering
+        // the free versions again would bypass the role and duration settings in premium.
+        $this->init_device_cookie();
 
         // check if the login history feature is enabled
         $featureOptions = get_option( 'persistent_login_feature_flags', array() );
@@ -37,6 +39,12 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
         add_action( 'admin_post_wppl_empty_login_history_table', array($this, 'empty_login_history_table'));
 
         if( $this->history_enabled === true ) {
+
+            // the core class sets the device cookie at login, unless persistent login is switched off
+            if( !isset($featureOptions['enablePersistentLogin']) || $featureOptions['enablePersistentLogin'] !== '1' ) {
+                add_action( 'wp_login', array($this, 'set_device_uuid_cookie'), 10, 2 );
+            }
+
             // after login check if they user is using a known device
             add_action( 'wp_login', array($this, 'check_login_history'), 99, 2 );
         }
@@ -72,15 +80,21 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
         // if the user is using a known device, update the last login date and the IP address in the login history table
         } else {
 
+            // include the user ID so that other users of a shared device aren't updated too
             global $wpdb;
             $table_name = $wpdb->prefix . $this->table_name;
             $wpdb->update( 
                 $table_name, 
                 array(
                     'created_at' => current_time('mysql'), 
-                    'ip' => $_SERVER['REMOTE_ADDR']), 
-                    array('device_id' => $this->device_id
-                ) 
+                    'ip' => $this->get_request_ip()
+                ), 
+                array(
+                    'device_id' => $this->ensure_device_id(),
+                    'user_id' => $user->ID
+                ),
+                array('%s', '%s'),
+                array('%s', '%d')
             );
 
         }
@@ -145,7 +159,7 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
         $result = $wpdb->get_var( 
             $wpdb->prepare( 
                 "SHOW TABLES LIKE %s", 
-                $table_name
+                $wpdb->esc_like( $table_name )
             )
         );
 
@@ -167,18 +181,15 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
         $table_name = $wpdb->prefix . $this->table_name;
         $charset_collate = $wpdb->get_charset_collate();
     
-        // SQL query to create the table
-        $sql = "CREATE TABLE IF NOT EXISTS $table_name (
+        // table names can't be prepared, this one is only made from the db prefix and a fixed string
+        $wpdb->query( "CREATE TABLE IF NOT EXISTS $table_name (
             id INT AUTO_INCREMENT PRIMARY KEY,
             user_id INT NOT NULL,
             device_id VARCHAR(255) NOT NULL,
             user_agent VARCHAR(255) NOT NULL,
-            ip VARCHAR(25) NOT NULL,
+            ip VARCHAR(45) NOT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        ) $charset_collate;";
-    
-        // Execute the query
-        $wpdb->query( $sql );
+        ) $charset_collate;" );
 
         return true;
     }
@@ -187,14 +198,18 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
     /**
      * empty_login_history_table
      *
-     * @return bool
+     * @return void
      */
     public function empty_login_history_table() {
 
-        $nonce_check = wp_verify_nonce( $_POST['_wpnonce'], 'wppl_empty_login_history_table' );
-        if( $nonce_check === false ) {
-            echo 'Error 980: Sorry, there was an error, please try again.';
-            die;
+        // only administrators can clear the login history
+        if( !current_user_can('manage_options') ) {
+            wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'wp-persistent-login' ), '', array( 'response' => 403 ) );
+        }
+
+        $nonce = isset($_POST['_wpnonce']) && is_string($_POST['_wpnonce']) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
+        if( !wp_verify_nonce( $nonce, 'wppl_empty_login_history_table' ) ) {
+            wp_die( esc_html__( 'Error 980: Sorry, there was an error, please try again.', 'wp-persistent-login' ), '', array( 'response' => 403 ) );
         }
 
         // empty the login history table
@@ -202,30 +217,31 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
         $table_name = $wpdb->prefix . $this->table_name;
         $result = $wpdb->query( "TRUNCATE TABLE $table_name" );
 
+        // only the message key is passed in the URL, the text is looked up when it's displayed
         if( $result === false ) {
-            $message = 'Error 981: Sorry, there was an error emptying the login history table. Please try again later.';
+            $message = 'history-clear-failed';
             $type = 'error';
         } else {
-            $message = 'All login history has been cleared.';
+            $message = 'history-cleared';
             $type = 'updated';
         }
-        
-        // return true;
-        // redirect the user and notify setting updated
-        $code = 302;
-        $redirect_url = esc_url_raw($_POST['_wp_http_referer']);
+
+        // send the user back to the settings page they came from
+        $referer = isset($_POST['_wp_http_referer']) && is_string($_POST['_wp_http_referer']) ? wp_unslash( $_POST['_wp_http_referer'] ) : '';
+        $redirect_url = wp_validate_redirect( $referer, WPPL_SETTINGS_PAGE );
 
         // Add query parameters for message and type
         $redirect_url = add_query_arg(
             array(
-                'wppl-msg' => urlencode($message),
+                'wppl-msg' => $message,
                 'type' => $type
             ),
             $redirect_url
         );
         
-        // Perform the redirect
-        wp_redirect($redirect_url, $code);
+        // Perform the redirect, this only allows redirects within this site
+        wp_safe_redirect( $redirect_url, 302 );
+        exit;
 
     }
 
@@ -238,16 +254,13 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
      */
     public function add_device_to_login_history($user_id) {
 
-        $ua = $_SERVER['HTTP_USER_AGENT'];
-        $ip = $_SERVER['REMOTE_ADDR'];
-
         global $wpdb;
         $table_name = $wpdb->prefix . $this->table_name;
         $data = array(
             'user_id' => $user_id,
-            'device_id' => $this->device_id,
-            'user_agent' => $ua,
-            'ip' => $ip
+            'device_id' => $this->ensure_device_id(),
+            'user_agent' => $this->get_request_user_agent(),
+            'ip' => $this->get_request_ip()
         );
         $format = array('%d', '%s', '%s','%s');
         $wpdb->insert($table_name, $data, $format);
@@ -270,12 +283,10 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
         $id = absint( $id );
 
         // Safe, prepared query
-        $sql = $wpdb->prepare(
+        $result = $wpdb->get_results( $wpdb->prepare(
             "SELECT * FROM $table_name WHERE id = %d LIMIT 1",
             $id
-        );
-
-        $result = $wpdb->get_results( $sql, ARRAY_A );
+        ), ARRAY_A );
 
         if ( $result ) {
             return $result[0];
@@ -297,11 +308,10 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
         global $wpdb;
         $table_name = $wpdb->prefix . $this->table_name;
 
-        $safe_sql = $wpdb->prepare( 
+        $result = $wpdb->get_results( $wpdb->prepare( 
             "SELECT * FROM $table_name WHERE device_id = %s AND user_id = %d LIMIT 1;", 
-            $this->device_id, $user_id 
-        );
-        $result = $wpdb->get_results( $safe_sql );
+            $this->ensure_device_id(), $user_id 
+        ) );
 
         if( count($result) > 0 ) {
             return true;
@@ -323,6 +333,9 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
 
         // get the users email
         $user = get_user_by( 'id', $user_id );
+        if( !$user ) {
+            return false;
+        }
         $user_email = $user->user_email;
 
         // $subject = __('New Login Detected', 'wp-persistent-login');
@@ -351,8 +364,7 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
 
         global $wpdb;
         $table_name = $wpdb->prefix . $this->table_name;
-        $sql = "SELECT COUNT(DISTINCT user_id) FROM $table_name;";
-        $result = $wpdb->get_var( $sql );
+        $result = $wpdb->get_var( "SELECT COUNT(DISTINCT user_id) FROM $table_name;" );
 
         return $result;
 
@@ -417,7 +429,7 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
 
         // Validate user ID
         if( !is_numeric($user_id) || $user_id <= 0 ) {
-            return '<p>' . __('Invalid user ID.', 'wp-persistent-login') . '</p>';
+            return '<p>' . esc_html__('Invalid user ID.', 'wp-persistent-login') . '</p>';
         }
 
         $user_id = (int) $user_id;
@@ -426,15 +438,14 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
 
         // Get login history for the specific user
         $table_name = $wpdb->prefix . $this->table_name;
-        $sql = $wpdb->prepare(
+        $results = $wpdb->get_results( $wpdb->prepare(
             "SELECT * FROM {$table_name} WHERE user_id = %d ORDER BY created_at DESC LIMIT %d",
             $user_id,
             $limit
-        );
-        $results = $wpdb->get_results($sql);
+        ) );
 
         if( empty($results) ) {
-            return '<p>' . __('No login history found for this user.', 'wp-persistent-login') . '</p>';
+            return '<p>' . esc_html__('No login history found for this user.', 'wp-persistent-login') . '</p>';
         }
 
         // Generate HTML table with unified wppl-table class and WordPress core classes
@@ -442,9 +453,9 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
         $html .= '<table class="wppl-table wp-list-table widefat fixed striped">';
         $html .= '<thead>';
         $html .= '<tr>';
-        $html .= '<th>' . __('Last login on device', 'wp-persistent-login') . '</th>';
-        $html .= '<th>' . __('Last IP Address', 'wp-persistent-login') . '</th>';
-        $html .= '<th>' . __('Browser/Device', 'wp-persistent-login') . '</th>';
+        $html .= '<th>' . esc_html__('Last login on device', 'wp-persistent-login') . '</th>';
+        $html .= '<th>' . esc_html__('Last IP Address', 'wp-persistent-login') . '</th>';
+        $html .= '<th>' . esc_html__('Browser/Device', 'wp-persistent-login') . '</th>';
         $html .= '</tr>';
         $html .= '</thead>';
         $html .= '<tbody>';
@@ -460,15 +471,16 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
             );
 
             $html .= '<tr>';
-            $html .= '<td data-label="' . esc_attr(__('Last login on device', 'wp-persistent-login')) . '">' . esc_html($formatted_date) . '</td>';
-            $html .= '<td data-label="' . esc_attr(__('Last IP Address', 'wp-persistent-login')) . '">' . esc_html($record->ip) . '</td>';
-            $html .= '<td data-label="' . esc_attr(__('Browser/Device', 'wp-persistent-login')) . '">' . esc_html($user_agent_info) . '</td>';
+            $html .= '<td data-label="' . esc_attr__('Last login on device', 'wp-persistent-login') . '">' . esc_html($formatted_date) . '</td>';
+            $html .= '<td data-label="' . esc_attr__('Last IP Address', 'wp-persistent-login') . '">' . esc_html($record->ip) . '</td>';
+            $html .= '<td data-label="' . esc_attr__('Browser/Device', 'wp-persistent-login') . '">' . esc_html($user_agent_info) . '</td>';
             $html .= '</tr>';
         }
 
         $html .= '</tbody>';
         $html .= '</table>';
-        $html .= '<p class="wppl-table-description">' . sprintf(__('Showing last %d login attempts.', 'wp-persistent-login'), count($results)) . '</p>';
+        /* translators: %d: number of logins in the table */
+        $html .= '<p class="wppl-table-description">' . esc_html( sprintf(__('Showing last %d login attempts.', 'wp-persistent-login'), count($results)) ) . '</p>';
         $html .= '</div>';
 
         return $html;
@@ -558,8 +570,8 @@ class WP_Persistent_Login_Login_History extends WP_Persistent_Login {
             return;
         }
 
-        echo '<h2>' . __('Login History', 'wp-persistent-login') . '</h2>';
-        echo $this->get_user_login_history_data($user->ID, 25);
+        echo '<h2>' . esc_html__('Login History', 'wp-persistent-login') . '</h2>';
+        echo wp_kses_post( $this->get_user_login_history_data($user->ID, 25) );
 
     }
 

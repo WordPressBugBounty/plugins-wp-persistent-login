@@ -1,5 +1,7 @@
 <?php
 
+// If this file is called directly, abort.
+defined( 'ABSPATH' ) || exit;
 // if ( ! function_exists( 'persistent_login' ) ) {
 //     // Create a helper function for easy SDK access.
 //     function persistent_login() {

@@ -31,7 +31,8 @@ function sendNewLoginTestEmail() {
         complete: function(response) {
             var message = response.responseJSON.data;
             email_field.val('');
-            response_message.html(message);
+            // the message is plain text, so never treat it as markup
+            response_message.text(message);
         }
     });
 
@@ -68,7 +69,8 @@ function sendInactivityTestEmail() {
         complete: function(response) {
             var message = response.responseJSON.data;
             email_field.val('');
-            response_message.html(message);
+            // the message is plain text, so never treat it as markup
+            response_message.text(message);
         }
     });
 
@@ -395,6 +397,8 @@ function updateUserCountUI(data) {
     if (data.current_role_message) {
         const usageBreakdownEl = jQuery('.wppl-user-count-status');
         if (usageBreakdownEl.length > 0) {
+            // This is markup escaped on the server by output_current_counting_role() (it contains a <br/>).
+            // Everything else from an AJAX response should be added with .text().
             usageBreakdownEl.html(data.current_role_message);
         }
     }
@@ -406,8 +410,10 @@ function updateUserCountUI(data) {
         
         // Iterate through roles and update their values
         Object.keys(data.role_counts).forEach(role => {
-            // Find role element by data attribute
-            const roleEl = jQuery(`.user-roles-breakdown .role[data-role="${role}"]`);
+            // Find role element by comparing the data attribute, so the role key is never part of a selector
+            const roleEl = jQuery('.user-roles-breakdown .role').filter(function() {
+                return this.getAttribute('data-role') === role;
+            });
             
             if (roleEl.length) {
                 // Update count

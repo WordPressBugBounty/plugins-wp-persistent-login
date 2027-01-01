@@ -1,5 +1,8 @@
 <?php
 
+// If this file is called directly, abort.
+defined( 'ABSPATH' ) || exit;
+
     spl_autoload_register( function( $class_name ) {
 
         // only load WP_Persistent_Login classes

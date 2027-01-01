@@ -3,8 +3,8 @@ Contributors: lukeseager, freemius
 Donate link: 
 Tags: login, active logins, session management, remember me, login history
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 3.1.6
+Tested up to: 7.2
+Stable tag: 3.1.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -165,7 +165,20 @@ Visit [persistentlogin.com](https://persistentlogin.com) to learn more.
 4. Persistent Login settings (premium)
 5. Active Login settings (premium)
 
-== Changelog == 
+== Changelog ==
+
+= 3.1.7 =
+* Security update: Escaped all session, device, IP and login history data shown in the admin area and on the front end, closing stored cross-site scripting reports. Recommended for all users.
+* Security update: Added capability checks to the settings, feature toggle, login history and test email actions so only administrators can run them.
+* Security update (Premium): Improved manual "end session" logic so it is tied to the account that just authenticated, rather than a user ID taken from the request.
+* Security update: Session end and settings forms now only follow safe, on-site redirects.
+* Fix: Validated the device cookie, widened the login history IP column for IPv6 addresses, and made new device alerts send more reliably.
+* Fix: Remember Me is now stored for each login instead of each user, so logging in or out on one device no longer changes your other devices.
+* Fix: Older sessions from the same device are now removed when duplicate sessions are not allowed.
+* Fix (Premium): The Manage Login Sessions and Maximum Logins Control blocks now show a preview in the editor.
+* Fix: The My account, Manage my plan and Support buttons no longer lead to pages that can't be opened. 
+* Improvement: You can connect your account from the dashboard if you skipped it when you installed the plugin.
+* Improvement: The settings page can be opened by any user role that can manage options, instead of only the Administrator role.
 
 = 3.1.6 =
 * Improvement: Updates to the settings UI to make updates easier

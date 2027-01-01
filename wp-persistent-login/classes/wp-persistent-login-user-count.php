@@ -88,7 +88,12 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
 
             $schedules['every_' . $new_interval . '_seconds'] = array(
                 'interval' => $new_interval,
-                'display'  => __( 'Persistent Login: Every ' . $new_interval . 's to avoid '. WP_CRON_LOCK_TIMEOUT .'s WP_CRON_LOCK_TIMEOUT', 'wp-persistent-login' ),
+                'display'  => sprintf(
+                    /* translators: 1: seconds between two runs, 2: the site's WP_CRON_LOCK_TIMEOUT in seconds */
+                    __( 'Persistent Login: Every %1$ds to avoid %2$ds WP_CRON_LOCK_TIMEOUT', 'wp-persistent-login' ),
+                    $new_interval,
+                    WP_CRON_LOCK_TIMEOUT
+                ),
             );
 
         }
@@ -253,8 +258,9 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
 	 * output_current_counting_role
      * 
      * Outputs the user role currently being counted and returns it as a string.
+     * The return value is escaped HTML, because it's inserted straight into the page (including by JS).
 	 *
-	 * @return string
+	 * @return string|bool
 	 */
 	public function output_current_counting_role() {
 
@@ -264,12 +270,13 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
 
 			$current_role = str_replace('_', ' ', ucfirst($current_role));
 
-            return sprintf(
-                __('The logged in user count is currently running. ', 'wp-persistent-login' ) .
+            return esc_html__('The logged in user count is currently running. ', 'wp-persistent-login' ) .
                 '<br/>' .
-                __('The %s role is being counted now.', 'wp-persistent-login' ),
-                $current_role
-            );
+                sprintf(
+                    /* translators: %s: name of the user role */
+                    esc_html__('The %s role is being counted now.', 'wp-persistent-login' ),
+                    esc_html($current_role)
+                );
 		
         } else {
 
@@ -414,6 +421,36 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
 
 
     /**
+	 * postpone_overdue_count
+	 * 
+	 * Stops the dashboard from starting another overdue count until the next one is due.
+	 *
+	 * The schedule stays overdue on sites where WP Cron doesn't run, so without this every visit
+	 * to the dashboard would start the count again, even if it has just been stopped.
+	 * The schedule itself isn't moved, because inactivity emails are sent by the same task.
+	 *
+	 * @since 3.1.7
+	 * @return void
+	 */
+	public function postpone_overdue_count() {
+		set_transient( 'persistent_login_overdue_count_postponed', 1, 12 * HOUR_IN_SECONDS );
+	}
+
+
+    /**
+	 * is_overdue_count_postponed
+	 * 
+	 * Checks if a count has already been started or stopped since the last one was due.
+	 *
+	 * @since 3.1.7
+	 * @return bool
+	 */
+	public function is_overdue_count_postponed() {
+		return get_transient( 'persistent_login_overdue_count_postponed' ) !== false;
+	}
+
+
+    /**
 	 * force_start_count
 	 * 
 	 * Forces the user count to start immediately, regardless of schedule.
@@ -454,7 +491,7 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
 		
 		$time_now = time();
 		$next_check = $this->get_next_count_time();
-		$difference = $next_check - $time_now;
+		$difference = max( 0, $next_check - $time_now ); // an overdue count is started as soon as WP Cron runs
 		$difference_in_hours = round($difference / 60 / 60, 1);
 
 		return $difference_in_hours;
@@ -488,7 +525,8 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
     /**
 	 * output_loggedin_user_count
 	 * 
-	 * Outputs a string with the number of currently logged in users
+	 * Outputs a string with the number of currently logged in users.
+	 * Returns plain text, escape it when printing.
 	 *
 	 * @since 2.0.0
 	 * @return string
@@ -501,8 +539,9 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
 		$is_or_are = ($user_count === 1) ? __('is ', 'wp-persistent-login' ) : __('are ', 'wp-persistent-login' );
 
 		return sprintf( 
+			/* translators: 1: number of users, 2: "user" or "users", 3: "is" or "are" */
 			__(
-				'%d %s %s being kept logged into your website.', 
+				'%1$d %2$s %3$s being kept logged into your website.', 
 				 'wp-persistent-login' ), 
 			$user_count,
 			$plural_user,
@@ -516,7 +555,8 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
     /**
 	 * output_last_loggedin_user_count
 	 * 
-	 * Outputs a string with the number of last counted logged in users
+	 * Outputs a string with the number of last counted logged in users.
+	 * Returns plain text, escape it when printing.
 	 *
 	 * @since 2.0.0
 	 * @return string
@@ -527,6 +567,7 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
 
 		if( $user_count !== false && $user_count > 0 ) {
 			return sprintf( 
+				/* translators: %d: number of users */
 				__(
 					'User count is currently running. The previous logged in user count was %d.', 
 					 'wp-persistent-login' ), 
@@ -591,7 +632,7 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
 	 * broken down by their Role with visual indicators for persistent vs normal login.
 	 *
 	 * @since 2.0.0
-	 * @return string
+	 * @return void
 	 */
 	public function output_user_count_breakdown() {
 
@@ -608,26 +649,30 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
                 // Create title attribute for explanation
                 if( $is_persistent ) {
                     $title = sprintf(
+                        /* translators: %s: name of the user role */
                         __('%s users have persistent login enabled - they stay logged in automatically', 'wp-persistent-login'),
                         str_replace(['_', '-'], ' ', ucfirst($key))
                     );
-                    $icon = '<span class="login-type-icon persistent" aria-hidden="true">🔒</span>';
                 } else {
                     $title = sprintf(
+                        /* translators: %s: name of the user role */
                         __('%s users have standard WordPress login duration - they must log in again after expiry', 'wp-persistent-login'),
                         str_replace(['_', '-'], ' ', ucfirst($key))
                     );
-                    $icon = '<span class="login-type-icon normal" aria-hidden="true">⏱️</span>';
                 }
                 ?>
-				<p class="role <?php echo $is_current_counting_role; ?> <?php echo $persistent_class; ?>" 
+				<p class="role <?php echo esc_attr($is_current_counting_role); ?> <?php echo esc_attr($persistent_class); ?>" 
                    data-role="<?php echo esc_attr($key); ?>" 
                    title="<?php echo esc_attr($title); ?>">
-                    <?php echo $icon; ?>
+                    <?php if( $is_persistent ) : ?>
+                        <span class="login-type-icon persistent" aria-hidden="true">🔒</span>
+                    <?php else : ?>
+                        <span class="login-type-icon normal" aria-hidden="true">⏱️</span>
+                    <?php endif; ?>
 					<span class="key">
-                        <?php echo str_replace(['_', '-'], ' ', ucfirst($key)); ?>: 
+                        <?php echo esc_html( str_replace(['_', '-'], ' ', ucfirst($key)) ); ?>: 
                     </span>
-					<span class="value"><?php echo $value; ?></span>
+					<span class="value"><?php echo esc_html($value); ?></span>
                 </p>
 			<?php endforeach; ?>
 			<div style="clear: both; display: block;"></div>
@@ -636,7 +681,7 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
 		
 			<p>
 				<em>
-					<?php _e('Logins not counted yet.', 'wp-persistent-login' ); ?>
+					<?php esc_html_e('Logins not counted yet.', 'wp-persistent-login' ); ?>
 				</em>
 			</p>
 		
@@ -668,6 +713,7 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
 	 * output_last_login_count
 	 * 
 	 * Gets the last user count figure.
+	 * Returns plain text, escape it when printing.
 	 *
 	 * @since 2.0.0
 	 * @return string
@@ -679,6 +725,7 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
         if( $last_count !== false )  {
 
             return sprintf( 
+                /* translators: %d: number of users */
                 __(
                     'The previous logged in user count was: %d',  'wp-persistent-login' ), 
                 $last_count
@@ -708,8 +755,9 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
 			$next_count = $this->get_next_count_time_difference();
 			if( $next_count ) : 
                 printf( 
-                    __('Next automated logged in count: Approximately %d hours', 'wp-persistent-login' ),
-                    $next_count
+                    /* translators: %d: number of hours */
+                    esc_html__('Next automated logged in count: Approximately %d hours', 'wp-persistent-login' ),
+                    esc_html( $next_count )
                 ); 
             endif;
             
@@ -729,8 +777,10 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
         $logged_in_users = $this->output_loggedin_user_count();
     
         if ( persistent_login()->is_not_paying() ) : 
-            $button = 
-            '<a href="'. persistent_login()->get_upgrade_url() .'" class="button button-primary">
+            // empty if there is no page to upgrade on, or the user can't open it
+            $upgrade_page_url = WP_Persistent_Login_Links::get_upgrade_url();
+            $button = $upgrade_page_url === '' ? '' :
+            '<a href="'. esc_url( $upgrade_page_url ) .'" class="button button-primary">
                 View Upgrade Options
             </a>';
             $title = ' - Free Forever Plan';
@@ -744,12 +794,13 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
                 '<hr/><h3><strong>Persistent Login %s</strong></h3>
                 <p>%s</p>
                 <p>
-                    <a href="'.WPPL_SETTINGS_PAGE.'" class="button">Manage Settings</a>
+                    <a href="%s" class="button">Manage Settings</a>
                     &nbsp; %s
                 </p><hr/>', 
-                $title,
-                $logged_in_users, 
-                $button
+                esc_html( $title ),
+                esc_html( $logged_in_users ),
+                esc_url( WPPL_SETTINGS_PAGE ),
+                wp_kses_post( $button )
             )
         );
        
@@ -776,6 +827,9 @@ class WP_Persistent_Login_User_Count extends WP_Persistent_Login_Admin {
             $this->stop_count();
         }
         
+        // the dashboard doesn't need to start another count until the next one is due
+        $this->postpone_overdue_count();
+
         // set a transient so we know the count has started
         $user_count_runnning_transient = set_transient( 'persistent_login_user_count_running', 1, 0 );
 

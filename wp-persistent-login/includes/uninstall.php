@@ -1,5 +1,7 @@
 <?php
 
+// If this file is called directly, abort.
+defined( 'ABSPATH' ) || exit;
 function persistent_login_uninstall_cleanup() {
     // remove database options
     $options = array(
@@ -12,7 +14,9 @@ function persistent_login_uninstall_cleanup() {
         '_transient_persistent_login_allowed_roles_reference',
         '_transient_persistent_login_user_count_temporary',
         '_transient_persistent_login_user_count_current_role',
-        '_transient_persistent_login_user_count_offset'
+        '_transient_persistent_login_user_count_offset',
+        '_transient_persistent_login_overdue_count_postponed',
+        '_transient_timeout_persistent_login_overdue_count_postponed'
     );
     foreach ( $options as $option ) {
         delete_option( $option );

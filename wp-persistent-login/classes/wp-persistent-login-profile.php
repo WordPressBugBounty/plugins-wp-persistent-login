@@ -65,6 +65,8 @@ class WP_Persistent_Login_Profile {
 
         if( is_array($sessions) ) {
 
+            $sessions = WP_Persistent_Login_Manage_Sessions::without_replaced_sessions( $sessions );
+
             // fetch the login time column from the array
             $login_times = array_column($sessions, 'login');
 
@@ -105,7 +107,7 @@ class WP_Persistent_Login_Profile {
                 } else {
                     $device = __('Unknown Device', 'wp-persistent-login' );
                 }
-                $ip_address = $session['ip'];
+                $ip_address = isset($session['ip']) ? $session['ip'] : '';
                 $login_time = $this->get_human_readable_login_duration($session['login']);
                 $session_key = $key;
 
@@ -216,11 +218,11 @@ class WP_Persistent_Login_Profile {
         ?>
 
             <h2 id="sessions" style="margin: 2rem 0 0;">
-                <?php _e('Active Logins - Persistent Login', 'wp-persistent-login' ); ?>
+                <?php esc_html_e('Active Logins - Persistent Login', 'wp-persistent-login' ); ?>
             </h2>
 
             <p class="description">
-                <?php _e('Select the active logins you want to end, and click update profile', 'wp-persistent-login' ); ?>
+                <?php esc_html_e('Select the active logins you want to end, and click update profile', 'wp-persistent-login' ); ?>
             </p>
 
             <?php if( $sessions ) : ?>
@@ -231,13 +233,13 @@ class WP_Persistent_Login_Profile {
                         <thead>
                             <tr>
                                 <th>
-                                    <?php _e('Session Details', 'wp-persistent-login' ); ?>
+                                    <?php esc_html_e('Session Details', 'wp-persistent-login' ); ?>
                                 </th>
                                 <th>
-                                    <?php _e('Last Active', 'wp-persistent-login' ); ?>
+                                    <?php esc_html_e('Last Active', 'wp-persistent-login' ); ?>
                                 </th>
                                 <th>
-                                    <?php _e('Manage', 'wp-persistent-login' ); ?>
+                                    <?php esc_html_e('Manage', 'wp-persistent-login' ); ?>
                                 </th>
                             </tr>
                         </thead>
@@ -249,28 +251,31 @@ class WP_Persistent_Login_Profile {
                                 <tr>
 
                                     <td data-label="<?php echo esc_attr(__('Session Details', 'wp-persistent-login')); ?>">
-                                        <?php echo $session['device']; ?><br/>
+                                        <?php
+                                            // device, IP and location come from stored request data, so treat them as untrusted
+                                            echo esc_html( $session['device'] );
+                                        ?><br/>
                                         <small class="wppl-table-meta">
                                             <?php 
-                                                _e('IP Address: ', 'wp-persistent-login' );
-                                                echo $session['ip']; 
+                                                esc_html_e('IP Address: ', 'wp-persistent-login' );
+                                                echo esc_html( $session['ip'] ); 
                                                 
                                                 if( isset($session['location']) ) {
                                                     echo '<br/>';
-                                                    _e('Approximate location: ', 'wp-persistent-login' );
-                                                    echo $session['location'];
+                                                    esc_html_e('Approximate location: ', 'wp-persistent-login' );
+                                                    echo esc_html( $session['location'] );
                                                 }
                                             ?> 
                                         </small>
                                     </td>
                                 
                                     <td data-label="<?php echo esc_attr(__('Last Active', 'wp-persistent-login')); ?>">
-                                        <?php echo $session['login_time']; ?>
+                                        <?php echo esc_html( $session['login_time'] ); ?>
                                         <?php if( $session['current_device'] === true ) : ?>
                                             <br/>
                                             <small class="wppl-current-device">
                                                 <strong>
-                                                    <?php _e('(this device)', 'wp-persistent-login' ); ?>
+                                                    <?php esc_html_e('(this device)', 'wp-persistent-login' ); ?>
                                                 </strong>
                                             </small>
                                         <?php endif; ?>
@@ -278,16 +283,16 @@ class WP_Persistent_Login_Profile {
                                 
                                     <td data-label="<?php echo esc_attr(__('Manage', 'wp-persistent-login')); ?>">
                                         <label 
-                                            title="<?php _e('End Session', 'wp-persistent-login' ); ?>" 
+                                            title="<?php esc_attr_e('End Session', 'wp-persistent-login' ); ?>" 
                                             class="button wppl-end-session-btn"
                                         >
                                             <input 
                                                 type="checkbox" 
                                                 name="endSessions[]" 
-                                                value="<?php echo $session['session_key']; ?>" 
-                                                title="<?php _e('End Session', 'wp-persistent-login' ); ?>" 
+                                                value="<?php echo esc_attr( $session['session_key'] ); ?>" 
+                                                title="<?php esc_attr_e('End Session', 'wp-persistent-login' ); ?>" 
                                             />
-                                            <?php _e('End Session', 'wp-persistent-login' ); ?>
+                                            <?php esc_html_e('End Session', 'wp-persistent-login' ); ?>
                                         </label>
                                     </td>
                                 
@@ -302,7 +307,7 @@ class WP_Persistent_Login_Profile {
 
             <?php else : ?>
 
-                <p><?php _e('You don\'t have any active logins at the moment.', 'wp-persistent-login' ); ?></p>
+                <p><?php esc_html_e('You don\'t have any active logins at the moment.', 'wp-persistent-login' ); ?></p>
 
             <?php endif; ?>
 
@@ -321,17 +326,24 @@ class WP_Persistent_Login_Profile {
      */
     public function save_user_sessions( $user_id ) {
     
+        // WordPress has already verified the 'update-user_{ID}' nonce before firing these hooks
         if ( !current_user_can( 'edit_user', $user_id ) ) {
             return false;
         }
     
-        // remove session if requested
-        if( isset($_POST['endSessions']) ) {
+        // remove session if requested, the field is a list of checkboxes so ignore anything else
+        if( isset($_POST['endSessions']) && is_array($_POST['endSessions']) ) {
 
             // setup vars
-            $tokens = $_POST['endSessions'];
+            $tokens = wp_unslash( $_POST['endSessions'] );
             
             foreach( $tokens as $token ) {
+
+                // session verifiers are sha256 (or sha1) hashes, skip anything that doesn't look like one
+                if( !is_string($token) || !preg_match( '/^[a-f0-9]{40,64}$/D', $token ) ) {
+                    continue;
+                }
+
                 // remove that session
                 $updateSession = new WP_Persistent_Login_Manage_Sessions($user_id);
                 $updateSession->persistent_login_update_session($token);	

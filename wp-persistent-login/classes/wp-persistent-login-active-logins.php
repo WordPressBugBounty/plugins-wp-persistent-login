@@ -1,5 +1,8 @@
 <?php
 
+// If this file is called directly, abort.
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Class WP_Persistent_Login_Active_Logins
  *
@@ -8,6 +11,13 @@
 class WP_Persistent_Login_Active_Logins {
 
     protected $limit;
+
+    /**
+     * The user and session verifier of the login cookie that was created in this request.
+     *
+     * @var array|null
+     */
+    private $new_session = NULL;
 
 	/**
 	 * __construct
@@ -38,11 +48,18 @@ class WP_Persistent_Login_Active_Logins {
             $this->limit = 1;
         }
         
-		// Use password check filter.
-		add_filter( 'authenticate', array( $this, 'validate_block_logic' ), 20, 3 );
+		// Check the limit last, once every other check (password, two factor, lockout, spam) has
+		// passed. Sessions must not be ended or displayed for a login that's about to be refused.
+		add_filter( 'authenticate', array( $this, 'validate_block_logic' ), PHP_INT_MAX, 3 );
+
+        // Note which session is the new one, as another session can have the same login time.
+        add_action( 'set_logged_in_cookie', array( $this, 'note_new_session' ), 10, 6 );
 
         // Clean up duplicate sessions after a successful login so cookie resets do not leave stale rows behind.
         add_action( 'wp_login', array( $this, 'cleanup_duplicate_sessions_on_login' ), 20, 2 );
+
+        // Most of those are only ended once the browser uses its new login. This runs before that login can be extended.
+        add_action( 'set_current_user', array( $this, 'end_replaced_sessions' ), 8, 0 );
 
 	}
 
@@ -112,6 +129,45 @@ class WP_Persistent_Login_Active_Logins {
 
 
 	/**
+     * is_valid_session_verifier
+     *
+     * Session verifiers are always a sha256 (or sha1) hash.
+     *
+     * @since  3.1.7
+     * @param  mixed $verifier
+     * @return bool
+     */
+    protected function is_valid_session_verifier($verifier) {
+
+        return is_string($verifier) && preg_match( '/\A[a-f0-9]{40}(?:[a-f0-9]{24})?\z/', $verifier ) === 1;
+
+    }
+
+
+    /**
+     * is_existing_login
+     *
+     * Checks if WordPress recognised the user from their login cookie, rather than from a new login.
+     * This happens when somebody who is already logged in visits the login page.
+     *
+     * @since  3.1.7
+     * @param  WP_User $user
+     * @param  string $username
+     * @param  string $password
+     * @return bool
+     */
+    protected function is_existing_login($user, $username, $password) {
+
+        if( !empty($username) || !empty($password) ) {
+            return false;
+        }
+
+        return (int) wp_validate_auth_cookie() === (int) $user->ID;
+
+    }
+
+
+	/**
      * get_session_verifier
      *
      * @return string
@@ -146,6 +202,8 @@ class WP_Persistent_Login_Active_Logins {
 
         if( is_array($sessions) ) {
 
+            $sessions = WP_Persistent_Login_Manage_Sessions::without_replaced_sessions( $sessions );
+
             // fetch the login time column from the array
             $login_times = array_column($sessions, 'login');
 
@@ -164,9 +222,37 @@ class WP_Persistent_Login_Active_Logins {
 
 
     /**
+     * note_new_session
+     *
+     * Remembers which session the login cookie was created for.
+     *
+     * @since  3.1.7
+     * @param  string $cookie
+     * @param  int $expire
+     * @param  int $expiration
+     * @param  int $user_id
+     * @param  string $scheme
+     * @param  string $token
+     * @return void
+     */
+    public function note_new_session( $cookie, $expire, $expiration, $user_id, $scheme, $token = '' ) {
+
+        $this->new_session = array(
+            'user_id'  => (int) $user_id,
+            'verifier' => hash( 'sha256', $token ),
+        );
+
+    }
+
+
+    /**
      * cleanup_duplicate_sessions_on_login
      *
      * Removes any stale sessions from the same device after a successful login.
+     *
+     * The new cookie doesn't always reach the browser, for example if the visitor leaves before the page
+     * has loaded. The browser then carries on with its old login, so that one is only ended when the new
+     * one is used for the first time, see end_replaced_sessions().
      *
      * @param  string  $user_login Username.
      * @param  WP_User $user       User object.
@@ -181,20 +267,114 @@ class WP_Persistent_Login_Active_Logins {
             return;
         }
 
+        // Other plugins can take a while during a login. Read the sessions again, so that saving them below
+        // doesn't remove a login that another request has added in the meantime.
+        wp_cache_delete( $user->ID, 'user_meta' );
         $sessions = $this->get_user_sessions( $user );
 
         if( $sessions === false || empty( $sessions ) ) {
             return;
         }
 
-        // The newest session is the current login, so keep it and remove older sessions from the same device.
-        $current_session = array_key_first( $sessions );
+        // Keep the current login and remove older sessions from the same device.
+        // If no login cookie has been created in this request, the newest session is the best match.
+        if( $this->new_session !== NULL && $this->new_session['user_id'] === (int) $user->ID ) {
 
-        if( empty( $current_session ) ) {
+            $current_session = $this->new_session['verifier'];
+
+            if( isset( $sessions[$current_session] ) ) {
+                // The new cookie replaces the one that was sent with this request. That session may have been
+                // extended in this request, so its login time doesn't show that it's older.
+                $replaced_session = $this->get_session_verifier();
+                $sessions[$current_session]['wppl_replaces'] = $replaced_session !== $current_session ? $replaced_session : '';
+
+                $manage_sessions = new WP_Persistent_Login_Manage_Sessions( $user->ID );
+                $manage_sessions->persistent_login_update_session( $current_session, $sessions[$current_session] );
+            }
+
+            return;
+
+        }
+
+        WP_Persistent_Login::remove_duplicate_sessions( $sessions, array_key_first( $sessions ), $user->ID );
+
+    }
+
+
+    /**
+     * end_replaced_sessions
+     *
+     * Ends the older sessions of a device when its browser uses a new login for the first time.
+     *
+     * @since  3.1.7
+     * @return void
+     */
+    public function end_replaced_sessions() {
+
+        // the browser doesn't have a cookie yet if it was created in this request
+        $user = wp_get_current_user();
+        if( $this->new_session !== NULL || !$user->exists() ) {
             return;
         }
 
+        $manage_sessions = new WP_Persistent_Login_Manage_Sessions( $user->ID );
+        $current_session = $this->get_session_verifier();
+        $session = $manage_sessions->persistent_login_get_session( $current_session );
+
+        // this is only set until the session has been used
+        if( !isset( $session['wppl_replaces'] ) && !$this->is_replaced_session_back( $session ) ) {
+            return;
+        }
+
+        // the token has only been read from the cookie, so make sure that the cookie is genuine
+        if( (int) wp_validate_auth_cookie( '', 'logged_in' ) !== (int) $user->ID ) {
+            return;
+        }
+
+        $manage_sessions->persistent_login_confirm_session( $current_session );
+
+        $replaced_session = $session['wppl_replaces'] ?? '';
+        $sessions = $this->get_user_sessions( $user );
+
+        // sites can share their users, and still have a login cookie each
+        if( isset( $sessions[$replaced_session] )
+            && !WP_Persistent_Login::is_from_another_site( $sessions[$replaced_session], $sessions[$current_session] ) ) {
+            $manage_sessions->persistent_login_replace_session( $replaced_session );
+            unset( $sessions[$replaced_session] );
+        }
+
         WP_Persistent_Login::remove_duplicate_sessions( $sessions, $current_session, $user->ID );
+
+    }
+
+
+    /**
+     * is_replaced_session_back
+     *
+     * Checks if the browser has gone back to a session that was replaced.
+     *
+     * A page that was still loading during a login can extend the old session, and its answer puts that
+     * cookie back in the browser. The time in the cookie tells it apart from pages that were requested
+     * with the cookie from before.
+     *
+     * @since  3.1.7
+     * @param  array|null $session The session of the login cookie that was sent with this request.
+     * @return bool
+     */
+    protected function is_replaced_session_back( $session ) {
+
+        if( empty( $session['wppl_replaced'] ) || empty( $session['wppl_extended_to'] ) ) {
+            return false;
+        }
+
+        // the answer to a page doesn't take longer than this
+        if( !isset( $session['login'] ) || $session['login'] < time() - 5 * MINUTE_IN_SECONDS ) {
+            return false;
+        }
+
+        // the two times are set one after the other, so allow for a slow server
+        $cookie = wp_parse_auth_cookie( '', 'logged_in' );
+        return $cookie && (int) $cookie['expiration'] >= (int) $session['wppl_extended_to'] - MINUTE_IN_SECONDS;
 
     }
 
@@ -222,8 +402,9 @@ class WP_Persistent_Login_Active_Logins {
                 } else {
                     $device = __('Unknown device', 'wp-persistent-login');
                 }
-                $ip_address = $session['ip'];
-                $login_time = $this->get_human_readable_login_duration($session['login']);
+                // these are raw values, they must be escaped wherever they're displayed
+                $ip_address = isset($session['ip']) ? $session['ip'] : '';
+                $login_time = $this->get_human_readable_login_duration( isset($session['login']) ? $session['login'] : 0 );
                 $session_key = $key;
 
                 if ( $session_key === $this->get_session_verifier() )  :
@@ -259,19 +440,18 @@ class WP_Persistent_Login_Active_Logins {
 	 *
 	 * This check happens only after authentication happens
 	 *
-	 * @param boolean $check    Whether the passwords match..
-	 * @param string  $password Plaintext user's password.
-	 * @param string  $hash     Hash of the user's password to check against.
-	 * @param int     $user_id  User ID.
+	 * @param WP_User|WP_Error|null $user     The authenticated user, or an error.
+	 * @param string                $username Submitted username.
+	 * @param string                $password Submitted password.
 	 *
 	 * @since  2.0.0
 	 * @access public
 	 *
-	 * @return bool
+	 * @return WP_User|WP_Error|null
 	 */
 	public function validate_block_logic( $user, $username, $password ) {
 
-        if( !is_wp_error($user) && NULL !== $user ) {
+        if( $user instanceof WP_User && !$this->is_existing_login( $user, $username, $password ) ) {
 
             $user_id = $user->ID;
             $settings = new WP_Persistent_Login_Settings();
@@ -351,6 +531,12 @@ class WP_Persistent_Login_Active_Logins {
             
             // remove all invalid sessions, leaving only the limit
             for( $i = 0; $i < $invalid_sessions; $i++ ) {
+
+                // stop if there are no sessions left to remove
+                if( !isset($session_tokens[$i]) ) {
+                    break;
+                }
+
                 $session_token = $session_tokens[$i];
                 // remove the session by verifier, exclude session data to remove the session from db
                 $session_manager->persistent_login_update_session( $session_token );
@@ -367,7 +553,7 @@ class WP_Persistent_Login_Active_Logins {
 		$manager = WP_Session_Tokens::get_instance( (int) $user_id );
 
 		// Count sessions.
-		$login_count = count( $manager->get_all() );
+		$login_count = count( WP_Persistent_Login_Manage_Sessions::without_replaced_sessions( $manager->get_all() ) );
 
         return $login_count;
 

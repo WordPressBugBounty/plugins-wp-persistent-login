@@ -1,5 +1,8 @@
 <?php
 
+// If this file is called directly, abort.
+defined( 'ABSPATH' ) || exit;
+
     /**
 	 * Run activation function to setup 
 	 */
@@ -11,6 +14,10 @@
 
 		// add db version for future reference
 			update_option( 'persistent_login_db_version', WPPL_DATABASE_VERSION);
+
+		// a login history table left by an older version keeps its narrow ip column, and storing
+		// the latest db version above means the upgrade routine won't run, so widen it here
+			persistent_login_widen_login_history_ip();
 		
 
 				// set defaults for permissions - all roles are available for persistent login by default
